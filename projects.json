@@ -56,6 +56,30 @@
     "challenges": "keeping neo-hookean and j2 modules honest about their limitations, getting newton–raphson to converge on the plasticity demos without ad-hoc line search hacks, and resisting scope creep into contact/fracture while still leaving stubs that match the architecture docs."
   },
   {
+    "title": "macrodynamics <i class='devicon-julia-plain'></i>",
+    "tag": "nonlinear macro-financial dynamics in julia - december 9, 2026",
+    "description": "a julia research lab for a five-state nonlinear macro-financial system — inflation, output gap, credit, policy rate, and investment — with ode/sde paths, automatic-differentiation stability, continuation, and bayesian recovery",
+    "techSpecs": "julia 1.10+: five-state continuous-time model, forwarddiff jacobian spectra, parameter continuation, ensemble sde paths, and bayesian recovery on synthetic trajectories.",
+    "repo": "https://github.com/nabilkhondaker/MacroDynamics",
+    "link": "",
+    "inProgress": false,
+    "why": "i wanted one place to study how a small nonlinear macro-financial system moves under shocks, with stability, continuation, and recovery sitting next to the equations instead of in scattered notebooks. julia fit the ad and differential-equation tooling. my first ever project in julia!",
+    "learned": "local spectra can look fine while global trajectories still leave the neighborhood, continuation is the honest way to map qualitative change, and bayesian recovery on short noisy windows stays weak. non-claims (not a forecast model, not a real economy) keep the repo usable as research software.",
+    "challenges": "keeping the five-state couplings identifiable under noise, not over-reading ensemble fans, and resisting a full estimated dsge. intermittent work meant re-checking spectra and branches after long pauses."
+  },
+  {
+    "title": "aigridtwin <i class='devicon-cplusplus-plain'></i> <i class=\"fab fa-python\"></i>",
+    "tag": "coupled ai data-center demand and regional grid twin - december 9, 2026",
+    "description": "a c++20 / python research twin that links ai cluster utilization and cooling load to a simplified regional grid — dc power flow, transformer thermal state, expansion scenarios, and feedback from grid stress onto workload placement",
+    "techSpecs": "c++20 dc power flow and thermal lag; python scenario orchestration, utilization models, and reports. synthetic region only — not a utility planning tool.",
+    "repo": "https://github.com/nabilkhondaker/AIGridTwin",
+    "link": "",
+    "inProgress": false,
+    "why": "ai training and inference loads are becoming a first-order grid stressor. i wanted a controllable sandbox where utilization, cooling, and network constraints talk to each other without pretending to run a real iso model.",
+    "learned": "cooling is not a fixed fraction of it load under high utilization, transformer thermal memory matters on multi-day spikes, and generation expansion without corridor capacity still leaves local stress. “digital twin” language overclaims — this is coupled simplified models.",
+    "challenges": "stable coupling of the utilization loop to power flow, metrics beyond average voltage, and keeping synthetic demand from looking like forecasts. shared calendar time with other projects forced clear checkpoints."
+  },
+  {
     "title": "neural ik lab <i class='fab fa-python'></i>",
     "tag": "neural inverse kinematics research lab built upon ai - september 21, 2026",
     "description": "a research-grade comparison of neural, analytical, and numerical inverse kinematics for a 2R planar manipulator",
