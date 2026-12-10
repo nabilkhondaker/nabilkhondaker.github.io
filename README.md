@@ -14,12 +14,16 @@ Hey! I'm **Nabil Khondaker**, a teenage computational engineering student from B
 
 ## Featured Projects
 
-### Go To Topic
+<details>
+<summary><b>Go To Topic</b></summary>
 
 - [Computational Engineering & Scientific Computing](#computational-engineering--scientific-computing)
 - [Interactive Engineering & Simulation](#interactive-engineering--simulation)
 
-### Go To Project
+</details>
+
+<details>
+<summary><b>Go To Project</b></summary>
 
 - [AIGridTwin](#aigridtwin)
 - [ContinuumLOB](#continuumlob)
@@ -48,6 +52,7 @@ Hey! I'm **Nabil Khondaker**, a teenage computational engineering student from B
 - [KinematicsJS](#kinematicsjs)
 - [TabletopPlanarArm](#tabletopplanararm)
 
+</details>
 ---
 
 ### Computational Engineering & Scientific Computing
