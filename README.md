@@ -166,40 +166,6 @@ Hey! I'm **Nabil Khondaker**, a teenage computational engineering student from B
 
 ---
 
-![Top Languages](https://gitglance-eight.vercel.app/api/bars?username=nabilkhondaker&style=aurora&theme=dracula)
-
-
----
-
-### Interactive Engineering & Simulation
-
-<a id="cfdsolve"></a>
-- **[CFDSolve](https://github.com/nabilkhondaker/CFDSolve)** — browser-based lattice Boltzmann computational fluid dynamics with fluid–structure interaction.
-  - 📚 **Stack:** JavaScript 66.3% · CSS 20.1% · HTML 11.7% · GLSL 1.9%
-
-<a id="mechgenpro"></a>
-- **[MechGenPro](https://github.com/nabilkhondaker/MechGenPro)** — procedural kinematics engine for generating and optimizing mechanical linkages.
-  - 📚 **Stack:** Lua 96.3% · GLSL 3.7%
-
-<a id="feaplayground2d"></a>
-- **[FEAPlayground2D](https://github.com/nabilkhondaker/FEAPlayground2D)** — interactive two-dimensional finite-element solver with real-time parameter tuning, mesh refinement, and visualization exports.
-  - 📚 **Stack:** JavaScript 60.8% · CSS 25.5% · HTML 13.7%
-
-<a id="robosim"></a>
-- **[RoboSIM](https://github.com/nabilkhondaker/RoboSIM)** — hardware-accelerated three-dimensional robotic-arm simulation with real-time inverse kinematics and motion telemetry.
-  - 📚 **Stack:** JavaScript 58.2% · CSS 27.2% · HTML 14.7%
-
-<a id="kinematicsjs"></a>
-- **[KinematicsJS](https://github.com/nabilkhondaker/KinematicsJS)** — custom two-dimensional physics and kinematics engine featuring spatial hashing and collision resolution.
-  - 📚 **Stack:** JavaScript 43.2% · CSS 36.0% · HTML 20.8%
-
-<a id="tabletopplanararm"></a>
-- **[TabletopPlanarArm](https://github.com/nabilkhondaker/TabletopPlanarArm)** — physical two-link planar robotic arm integrating computer vision, trajectory prediction, and autonomous interception.
-  - 📚 **Stack:** Python 60.8% · HTML 18.4% · CSS 16.7% · JavaScript 4.1%
-
-![Top Languages](https://gitglance-eight.vercel.app/api/bars?username=nabilkhondaker&style=aurora&theme=dracula)
-
-
 ## Skills & Expertise
 
 <details>
