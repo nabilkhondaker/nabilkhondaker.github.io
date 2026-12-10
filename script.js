@@ -915,7 +915,15 @@ class Portfolio {
 
         if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
         if (backdrop) {
-            backdrop.addEventListener('click', (e) => e.preventDefault());
+            backdrop.addEventListener('click', (e) => {
+                // On mobile the backdrop is a real dim overlay and should close the sidebar.
+                // On desktop it stays inert (display:none).
+                if (window.matchMedia('(max-width: 768px)').matches) {
+                    closeSidebar();
+                } else {
+                    e.preventDefault();
+                }
+            });
         }
 
         const clearActiveSidebarItems = () => {
@@ -1041,6 +1049,11 @@ class Portfolio {
                 }
                 if (typeof window.openRightPage === 'function') {
                     window.openRightPage(pageId);
+                }
+                // Mobile: collapse sidebar after choosing a page (normal overlay behavior).
+                // Desktop keeps the VS Code-style persistent sidebar.
+                if (window.matchMedia('(max-width: 768px)').matches) {
+                    closeSidebar();
                 }
             });
         });
