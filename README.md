@@ -53,7 +53,6 @@ Hey! I'm **Nabil Khondaker**, a teenage computational engineering student from B
 - [TabletopPlanarArm](#tabletopplanararm)
 
 </details>
----
 
 ### Computational Engineering & Scientific Computing
 
