@@ -68,7 +68,7 @@
     "challenges": "keeping the five-state couplings identifiable under noise, not over-reading ensemble fans, and resisting a full estimated dsge. intermittent work meant re-checking spectra and branches after long pauses."
   },
   {
-  "title": "neuralsde <i class='devicon-julia-plain'></i>",
+  "title": "neural sde <i class='devicon-julia-plain'></i>",
   "tag": "neural stochastic differential equations with calibration stress tests - december 9, 2026",
   "description": "a julia scientific-ml lab for learning neural sdes on synthetic processes, with path and moment training, diffusion recovery checks, predictive calibration, and distribution-shift evaluation",
   "techSpecs": "julia 1.10, lux drift/diffusion heads, stablediff eq / sciml integrators, path-mse + moment losses, softplus diffusion clamps, calibration and shift experiment scripts, stablerngs reproducibility.",
@@ -92,7 +92,7 @@
     "challenges": "handling the elbow-up / elbow-down ambiguity without cheating the comparison, keeping numerical solvers stable near singularities, and making sure every reported metric came from real runs rather than placeholders. balancing research depth with clean software engineering (configs, cli, tests, docs) took more iteration than expected."
   },
     {
-    "title": "aigridtwin <i class='devicon-cplusplus-plain'></i> <i class=\"fab fa-python\"></i>",
+    "title": "ai gridtwin <i class='devicon-cplusplus-plain'></i> <i class=\"fab fa-python\"></i>",
     "tag": "coupled ai data-center demand and regional grid twin - december 9, 2026",
     "description": "a c++20 / python research twin that links ai cluster utilization and cooling load to a simplified regional grid — dc power flow, transformer thermal state, expansion scenarios, and feedback from grid stress onto workload placement",
     "techSpecs": "c++20 dc power flow and thermal lag; python scenario orchestration, utilization models, and reports. synthetic region only — not a utility planning tool.",
