@@ -68,6 +68,18 @@
     "challenges": "keeping the five-state couplings identifiable under noise, not over-reading ensemble fans, and resisting a full estimated dsge. intermittent work meant re-checking spectra and branches after long pauses."
   },
   {
+  "title": "neuralsde <i class='devicon-julia-plain'></i>",
+  "tag": "neural stochastic differential equations with calibration stress tests - december 9, 2026",
+  "description": "a julia scientific-ml lab for learning neural sdes on synthetic processes, with path and moment training, diffusion recovery checks, predictive calibration, and distribution-shift evaluation",
+  "techSpecs": "julia 1.10, lux drift/diffusion heads, stablediff eq / sciml integrators, path-mse + moment losses, softplus diffusion clamps, calibration and shift experiment scripts, stablerngs reproducibility.",
+  "repo": "https://github.com/nabilkhondaker/NeuralSDE",
+  "link": "",
+  "inProgress": false,
+  "why": "a network can match trajectories and still learn the wrong noise structure. i wanted a lab that forces diffusion recovery, calibration, and shift failure into the open instead of stopping at path mse.",
+  "learned": "path mse alone is an under-specified objective for sdes, moment terms help but are not likelihood, positivity constraints on diffusion are non-optional, and regime-unaware models fail calibration in ways that are easy to miss if you only plot paths.",
+  "challenges": "fragile optimiser stacks, non-positive diffusion outputs breaking integrators, keeping synthetic-truth experiments honest about what they do not prove, and resisting trading-product framing for a methodology repo."
+  },
+  {
     "title": "aigridtwin <i class='devicon-cplusplus-plain'></i> <i class=\"fab fa-python\"></i>",
     "tag": "coupled ai data-center demand and regional grid twin - december 9, 2026",
     "description": "a c++20 / python research twin that links ai cluster utilization and cooling load to a simplified regional grid — dc power flow, transformer thermal state, expansion scenarios, and feedback from grid stress onto workload placement",
