@@ -1249,7 +1249,7 @@
           </div>
         </div>
         <div class="journal-feed" id="journal-feed">
-          <article class="journal-entry" data-tags="experiment">
+<article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-12-09">2026-12-09</time>
               <span class="journal-tag tag-experiment">experiment</span>
@@ -1258,8 +1258,7 @@
             <p>packaged the coupled ai data-center / regional grid twin: utilization schedules, cooling load fraction, c++ dc power flow, transformer thermal lag, grid stress signals, workload placement feedback, and expansion comparisons. release window jun 18, 2026 → dec 9, 2026. synthetic region only — not a utility planning tool or operational digital twin.</p>
             <p class="journal-note">related: aigridtwin</p>
           </article>
-
-          <article class="journal-entry" data-tags="experiment">
+<article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-12-09">2026-12-09</time>
               <span class="journal-tag tag-experiment">experiment</span>
@@ -1268,8 +1267,16 @@
             <p>packaged the five-state nonlinear macro-financial lab: ode/sde paths, forwarddiff spectra, parameter continuation, ensemble shock scenarios, and bayesian recovery on synthetic trajectories. release window feb 14, 2026 → dec 9, 2026. research dynamics tooling — not a forecasting model and not calibrated to a real economy.</p>
             <p class="journal-note">related: macrodynamics</p>
           </article>
-
-          <article class="journal-entry" data-tags="experiment">
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
+              <time datetime="2026-12-09">2026-12-09</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>neuralsde — publish v0.1.0</h4>
+            <p>packaged the julia neural-sde lab: synthetic processes (ou, gbm, state-dependent diffusion), lux drift/diffusion networks, path-mse + moment objectives, calibration diagnostics, distribution-shift suites, and regime showcase configs. release window may 12, 2026 → dec 9, 2026. research question stays narrow — can a neural sde recover calibrated stochastic dynamics, not just pretty paths. not a trading product and not a claim of market edge.</p>
+            <p class="journal-note">related: neuralsde</p>
+          </article>
+<article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-12-04">2026-12-04</time>
               <span class="journal-tag tag-experiment">experiment</span>
@@ -1278,8 +1285,16 @@
             <p>same utilization seed. case a added synthetic generation only; case b added corridor capacity into the data-center bus. generation-only still left thermal-limit hours high when the corridor bound; corridor relief cut unserved energy more on the peak training day. both reported against baseline stress hours.</p>
             <p class="journal-note">related: aigridtwin</p>
           </article>
-
-          <article class="journal-entry" data-tags="experiment">
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
+              <time datetime="2026-11-30">2026-11-30</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>neuralsde — packaging, tests, and status.md</h4>
+            <p>pkg tests cover process smoke paths, positive diffusion clamps, and a short train step. status.md lists fixed training-loop issues and remaining research limits: path-mse is not exact likelihood, diagonal diffusion by design, regime-unaware neural models in the showcase. no makie figures shipped — text diagnostics only for this release.</p>
+            <p class="journal-note">related: neuralsde</p>
+          </article>
+<article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-11-28">2026-11-28</time>
               <span class="journal-tag tag-experiment">experiment</span>
@@ -1288,8 +1303,7 @@
             <p>bayesian recovery on synthetic paths with window lengths from short to multi-cycle. short windows left policy-rate and credit–output posteriors wide; longer windows concentrated when noise was moderate. prior still dominated on the shortest runs — reported as identifiability diagnostic, not a failure of the sampler.</p>
             <p class="journal-note">related: macrodynamics</p>
           </article>
-
-          <article class="journal-entry" data-tags="experiment">
+<article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-11-20">2026-11-20</time>
               <span class="journal-tag tag-experiment">experiment</span>
@@ -1298,8 +1312,16 @@
             <p>open-loop training burst vs feedback that caps utilization when grid stress and thermal proxy cross thresholds. peak import fell; job makespan stretched. stress hours and unserved energy both dropped under the same ambient trace. control is research-only — not a production orchestrator.</p>
             <p class="journal-note">related: aigridtwin</p>
           </article>
-
-          <article class="journal-entry" data-tags="experiment">
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
+              <time datetime="2026-11-18">2026-11-18</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>neuralsde — baselines vs neural on ou and gbm</h4>
+            <p>classical ou and gbm integrators under stablediff eq compared to a trained neural drift + constant/diagonal diffusion on the same synthetic seeds. path mse can look similar while conditional variance recovery diverges — exactly the failure mode the project is built to surface. report keeps both metrics side by side.</p>
+            <p class="journal-note">related: neuralsde</p>
+          </article>
+<article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-11-12">2026-11-12</time>
               <span class="journal-tag tag-experiment">experiment</span>
@@ -1308,8 +1330,7 @@
             <p>traced equilibria while varying the credit–output feedback strength. local spectrum stayed stable on a segment then crossed; fold tagged as bifurcation diagnostic under project tolerances. nonlinear trajectories near the crossing left the linear neighborhood quickly — spectrum alone was not enough of a story.</p>
             <p class="journal-note">related: macrodynamics</p>
           </article>
-
-          <article class="journal-entry" data-tags="debug">
+<article class="journal-entry" data-tags="debug">
             <div class="journal-meta">
               <time datetime="2026-11-05">2026-11-05</time>
               <span class="journal-tag tag-debug">debug</span>
@@ -1318,8 +1339,16 @@
             <p>stepping utilization to 1.0 in one coupling interval made electrical demand jump while transformer temperature lagged, then overshot the thermal proxy after the load had already dropped. smoothed utilization ramps and shortened thermal step in peak scenarios. peak it load and peak thermal stress are not the same timestamp — documented in the coupling notes.</p>
             <p class="journal-note">related: aigridtwin</p>
           </article>
-
-          <article class="journal-entry" data-tags="experiment">
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
+              <time datetime="2026-11-02">2026-11-02</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>neuralsde — full_calibration export path</h4>
+            <p>wired full_calibration to aggregate interval coverage, residual moments, and basic score summaries into one table per experiment config. made sure the export is what evaluate_calibration.jl actually calls so the readme does not describe a phantom api.</p>
+            <p class="journal-note">related: neuralsde</p>
+          </article>
+<article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-10-28">2026-10-28</time>
               <span class="journal-tag tag-experiment">experiment</span>
@@ -1328,8 +1357,7 @@
             <p>ensemble sde paths under a credit impulse. fan chart on output gap and inflation widened for several periods then contracted. single-path anecdotes discarded; quantiles are the experiment output. non-claim repeated: synthetic model, not a forecast.</p>
             <p class="journal-note">related: macrodynamics</p>
           </article>
-
-          <article class="journal-entry" data-tags="experiment">
+<article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-10-22">2026-10-22</time>
               <span class="journal-tag tag-experiment">experiment</span>
@@ -1338,7 +1366,6 @@
             <p>enabled ambient coupling so hot synthetic weather raises cooling load fraction at fixed utilization. stacked with a training burst, facility load and corridor stress both increased versus constant-fraction cooling. simplified pue moved in the expected direction.</p>
             <p class="journal-note">related: aigridtwin</p>
           </article>
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-10-21">2026-10-21</time>
@@ -1348,8 +1375,6 @@
             <p>packaged the partitioned fsi loop: d2q9 bgk fluid, geometrically nonlinear cantilever, immersed-boundary coupling, coupling residuals, and mass/momentum/energy diagnostics. release window jul 20, 2026 → oct 16, 2026. research demonstration of a correctly formulated coupled loop — not a production multiphysics solver.</p>
             <p class="journal-note">related: continuumx</p>
           </article>
-          
-          
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-10-19">2026-10-19</time>
@@ -1359,8 +1384,6 @@
             <p>packaged the discovery pipeline: synthetic generators with held-out ground truth, derivative and weak-form paths, polynomial libraries, sindy-style sparse regression, trajectory integration, and identifiability diagnostics. release window apr 8, 2026 → oct 19, 2026. honest about noise, missing terms, and short-time vs long-time performance.</p>
             <p class="journal-note">related: equationfoundry</p>
           </article>
-
-          
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-10-19">2026-10-19</time>
@@ -1370,8 +1393,15 @@
             <p>packaged the event-driven exchange: integer-tick price-time book, deterministic event kernel, noise traders, fixed-spread market maker, markouts, pnl attribution, and optional latency. release window jan 12, 2026 → oct 19, 2026. synthetic control of microstructure mechanisms — not a backtest of a live strategy and not an edge claim.</p>
             <p class="journal-note">related: exchangelab</p>
           </article>
-
-          
+<article class="journal-entry" data-tags="debug">
+            <div class="journal-meta">
+              <time datetime="2026-10-18">2026-10-18</time>
+              <span class="journal-tag tag-debug">debug</span>
+            </div>
+            <h4>neuralsde — diffusion scales going non-positive</h4>
+            <p>raw network outputs for diffusion occasionally crossed into non-positive territory and blew the sde step. clamped with softplus + max(·, 1e-6) on constant, diagonal, and state-dependent diffusion heads. paths stayed finite; calibration numbers stopped nanning on the same seeds.</p>
+            <p class="journal-note">related: neuralsde</p>
+          </article>
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-10-16">2026-10-16</time>
@@ -1381,9 +1411,7 @@
             <p>packaged the verification framework: solver registration, identical workloads, independent analytic scoring, fast-but-wrong fixtures, observed-order checks, python/c++ kernel comparison, and reproducibility manifests. release window nov 2, 2025 → oct 16, 2026. evidence under stated assumptions — not a proof of arbitrary code correctness.</p>
             <p class="journal-note">related: veritaslab</p>
           </article>
-
-          
-          <article class="journal-entry" data-tags="experiment">
+<article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-10-14">2026-10-14</time>
               <span class="journal-tag tag-experiment">experiment</span>
@@ -1392,7 +1420,6 @@
             <p>jacobian via forwarddiff at the baseline equilibrium; eigenvalues recorded for the five-state drift. small policy-rate perturbation moved the spectrum as expected. trajectory score on a short ode path stayed tight — local linearization and nonlinear path still checked as a pair.</p>
             <p class="journal-note">related: macrodynamics</p>
           </article>
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-10-12">2026-10-12</time>
@@ -1402,8 +1429,6 @@
             <p>swept fluid grid resolution and structural node count on the channel-cantilever case. tip amplitude moved under coarsest grids and settled as both were refined. not claiming grid-independent physics beyond the tested range — just that the coupled loop responds in the expected direction.</p>
             <p class="journal-note">related: continuumx</p>
           </article>
-
-          
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-10-08">2026-10-08</time>
@@ -1413,8 +1438,6 @@
             <p>lorenz-like chaotic case. short-time prediction looked acceptable; long-horizon trajectory error grew as expected. report separates structural recovery (which terms) from predictive horizon (how long the integrated model stays close). not treating chaos as a solver bug.</p>
             <p class="journal-note">related: equationfoundry</p>
           </article>
-
-          
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-10-06">2026-10-06</time>
@@ -1424,8 +1447,15 @@
             <p>second fixed-spread mm competing on the same book. spread capture compresses; both end closer to flat than the single-mm smoke. documented as a mechanism result (competition reduces quoted edge) not as a trading recommendation.</p>
             <p class="journal-note">related: exchangelab</p>
           </article>
-
-          
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
+              <time datetime="2026-10-05">2026-10-05</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>neuralsde — training loop without fragile optimisers state</h4>
+            <p>dropped the optimisation.jl / optimisationoptimisers path after install friction and opaque state bugs. replaced with a robust finite-difference + momentum loop that mutates neural sde model parameters in place. slower than a perfect adams setup, but reproducible and debuggable for the research questions we care about.</p>
+            <p class="journal-note">related: neuralsde</p>
+          </article>
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-10-04">2026-10-04</time>
@@ -1435,8 +1465,6 @@
             <p>reports now always include: reference used, error norms, observed order, boundary residual, performance breakdown, and a pass/fail against stated tolerances. no field left blank as a silent success.</p>
             <p class="journal-note">related: veritaslab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-10-03">2026-10-03</time>
@@ -1446,8 +1474,6 @@
             <p>packaged the physics-informed continuum-lob stack: event-driven discrete book, kernel coarse-graining, finite-volume continuum pde, fno/deeponet surrogates, physics residual losses, optimal-execution env with twap baselines, and sac interface hooks. release window sep 7, 2025 → oct 3, 2026. spun out of orderflow continuum work with the neural-operator and control layers added later. continuum analogy stays a modeling frame — not a claim the lob is a navier–stokes fluid, and not a trading product.</p>
             <p class="journal-note">related: continuum-lob</p>
           </article>
-
-          
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-10-02">2026-10-02</time>
@@ -1457,8 +1483,6 @@
             <p>checked that the interpolation and spreading discrete delta approximately satisfy a power identity (fluid work vs structural work at the interface). a deliberately inconsistent force-transfer operator shows up in the energy diagnostic. that is the point of the diagnostic.</p>
             <p class="journal-note">related: continuumx</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-10-01">2026-10-01</time>
@@ -1468,8 +1492,6 @@
             <p>packaged the path-dependent monte carlo engine: multi-factor dynamics, residual/goal-oriented refinement hooks, pathwise dual-number greeks with documented discontinuous fallbacks, variance reduction, openmp path parallelism, and reproducibility manifests. release window mar 2 → oct 1, 2026. readme keeps the constitutive-vol analogy honest and refuses trading-edge claims.</p>
             <p class="journal-note">related: adaptive mesh monte carlo engine</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-30">2026-09-30</time>
@@ -1479,8 +1501,6 @@
             <p>packaged the hybrid discrete lob + continuum pipeline: lock-free book, order-flow pressure/stress projection, sph primary solver, adaptive refinement hooks, latency model, and residual metrics vs pure discrete baseline. release window aug 7, 2025 → sep 30, 2026. continuum is instrumentation, not a matching engine. built to study microstructure in depth while day trading — not a product edge claim.</p>
             <p class="journal-note">related: orderflow continuum lab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-29">2026-09-29</time>
@@ -1490,8 +1510,6 @@
             <p>split reported uncertainty into mc standard error vs temporal discretization diagnostics on a discrete barrier. more paths tightened se; finer monitoring near the barrier moved bias more than se. budget table goes in the report so nobody confuses the two.</p>
             <p class="journal-note">related: adaptive mesh monte carlo engine</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-29">2026-09-29</time>
@@ -1501,8 +1519,6 @@
             <p>same event seed, pure lob vs lob+continuum at two coupling intervals. tighter coupling lowered depth residuals but cost throughput; looser coupling drifted during bursty aggression. neither beat discrete matching semantics — as designed. residual curves go in the experiment report, not marketing copy.</p>
             <p class="journal-note">related: orderflow continuum lab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-28">2026-09-28</time>
@@ -1512,8 +1528,6 @@
             <p>held out continuum trajectories from the fv solver; trained fno on coarse-grained density/velocity fields. surrogate tracked bulk mass reasonably; sharp queue edges near the touch were the first place residual climbed. documented as operator approximation quality, not “beat the discrete book.”</p>
             <p class="journal-note">related: continuum-lob</p>
           </article>
-
-
 <article class="journal-entry" data-tags="debug">
             <div class="journal-meta">
               <time datetime="2026-09-28">2026-09-28</time>
@@ -1523,8 +1537,6 @@
             <p>stress test with parallel cancel and replace on the same order id occasionally resurrected a stale level size. fixed ownership of the replace path so cancel wins when timestamps tie under the latency model. determinism check now includes that scenario.</p>
             <p class="journal-note">related: orderflow continuum lab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="debug">
             <div class="journal-meta">
               <time datetime="2026-09-27">2026-09-27</time>
@@ -1534,8 +1546,6 @@
             <p>smooth dual-number pathwise delta looked fine on vanillas and geometric asian; digital payoff produced garbage near the strike. switched discontinuous cases to score/likelihood-ratio estimator and finite-difference cross-check. docs now flag where pathwise is valid.</p>
             <p class="journal-note">related: adaptive mesh monte carlo engine</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-27">2026-09-27</time>
@@ -1545,8 +1555,6 @@
             <p>synthetic one-sided flow near the touch tripped ‖∇p‖ threshold and refined the liquidity mesh locally. coarsening hysteresis prevented flicker. particle count and residual both logged; refinement helps visualization more than matching accuracy — expected, discrete book stays source of truth.</p>
             <p class="journal-note">related: orderflow continuum lab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-26">2026-09-26</time>
@@ -1556,8 +1564,6 @@
             <p>wired actor-critic scaffolding against the surrogate execution environment. episode rewards use inventory penalty + impact + adverse-selection terms. baselines still twap and naive market; sac not claimed trained to optimality — interface and reward plumbing only for this release.</p>
             <p class="journal-note">related: continuum-lob</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-26">2026-09-26</time>
@@ -1567,8 +1573,6 @@
             <p>injected log-normal network delays with and without co-location profile. matching-engine and queue components held fixed. p50/p95/p99 reported for remote vs co-located agents on the same book seed. useful for later fairness experiments; not a claim about any real venue.</p>
             <p class="journal-note">related: orderflow continuum lab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-25">2026-09-25</time>
@@ -1579,8 +1583,6 @@
             <p>ctest green on shape-function partition of unity, quadrature polynomial tests, and the cantilever integration path.</p>
             <p class="journal-note">related: computational mechanics engine</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-24">2026-09-24</time>
@@ -1590,9 +1592,7 @@
             <p>first usable p(x,t) = αI + βD + γC map on a price grid. coefficients are knobs, not fitted “physics.” overlay against discrete depth shows pressure spikes where aggression hits thin levels. continuum time step still offline relative to ns event loop.</p>
             <p class="journal-note">related: orderflow continuum lab</p>
           </article>
-
-
-          <article class="journal-entry" data-tags="experiment">
+<article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-24">2026-09-24</time>
               <span class="journal-tag tag-experiment">experiment</span>
@@ -1601,7 +1601,6 @@
             <p>utilization schedule → cooling → net facility demand → dc power flow on the synthetic region → transformer thermal update. peak hours lit the expected corridor and raised thermal state on the feeding transformer. no feedback yet — open-loop skeleton for the rest of the experiment suite.</p>
             <p class="journal-note">related: aigridtwin</p>
           </article>
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-23">2026-09-23</time>
@@ -1611,8 +1610,6 @@
             <p>linear static tip deflection on a slender mesh approaches euler–bernoulli within a few percent once aspect ratio is fine enough; coarse meshes are stiffer as expected. stress recovery at the root still shows element-level noise — documented rather than smoothed away in the report template.</p>
             <p class="journal-note">related: computational mechanics engine</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-22">2026-09-22</time>
@@ -1623,8 +1620,6 @@
             <p>release window on the readme is nov 16, 2025 → sep 22, 2026 with the intentional gap noted. no fabricated detection rates in the research readme — metrics only from executed experiment configs.</p>
             <p class="journal-note">related: ai cybersecurity research laboratory</p>
           </article>
-
-
 <article class="journal-entry" data-tags="debug">
             <div class="journal-meta">
               <time datetime="2026-09-21">2026-09-21</time>
@@ -1634,8 +1629,6 @@
             <p>plane-stress constitutive matrix was under-stiff in shear after a voigt ordering mismatch between b-matrix rows and c-matrix columns. fixed the index map and added a unit pure-shear patch check. tip deflection numbers finally moved in the right direction under transverse load.</p>
             <p class="journal-note">related: computational mechanics engine</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-20">2026-09-20</time>
@@ -1646,8 +1639,6 @@
             <p>when rpm was randomized per window, order-related features mattered more than raw broadband rms. left a note to keep rpm in the feature set for any cross-condition eval.</p>
             <p class="journal-note">related: ai machine failure investigator</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-19">2026-09-19</time>
@@ -1658,8 +1649,6 @@
             <p>readme release window set to aug 18, 2025 → sep 19, 2026. models stay labeled as simplified research tooling, not certified analysis.</p>
             <p class="journal-note">related: climate infrastructure resilience simulator</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-18">2026-09-18</time>
@@ -1670,8 +1659,6 @@
             <p>wrote out summary.json and the checkpoint. report generator still leaves the results section as a placeholder until the user actually runs the suite — deliberately. no fabricated numbers in the readme.</p>
             <p class="journal-note">related: neural ik lab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-17">2026-09-17</time>
@@ -1681,8 +1668,6 @@
             <p>uniaxial strain cycle on a single gauss point: trial stress leaves the yield surface, return map brings it back, isotropic hardening raises the yield stress on reload. not a full structural demo yet — just constitutive integration with a residual check on f(σ, q) ≈ 0 after corrector.</p>
             <p class="journal-note">related: computational mechanics engine</p>
           </article>
-
-
 <article class="journal-entry" data-tags="debug">
             <div class="journal-meta">
               <time datetime="2026-09-16">2026-09-16</time>
@@ -1693,8 +1678,6 @@
             <p>ensemble variance dropped and event logs became readable again.</p>
             <p class="journal-note">related: climate infrastructure resilience simulator</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-15">2026-09-15</time>
@@ -1704,8 +1687,6 @@
             <p>added continuity residual term to the operator training loss: ∂ρ/∂t + ∂(ρu)/∂x − S_ρ. pure data loss overfit local transients; residual penalty improved conservation drift on held-out fv rollouts. momentum residual still noisier — left weighted lower for this pass.</p>
             <p class="journal-note">related: continuum-lob</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-15">2026-09-15</time>
@@ -1715,8 +1696,6 @@
             <p>wired strain-energy density → stress measure → element internal force for a simple stretch. newton iterations need a usable tangent; continuum modulus is enough for this smoke path. docs stress finite-strain kinematics vs the small-strain linear solver so the two worlds stay separate in the reader’s head.</p>
             <p class="journal-note">related: computational mechanics engine</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-14">2026-09-14</time>
@@ -1726,8 +1705,15 @@
             <p>price–time priority, cancel, partial fill, and level deletion verified against a slow reference book on synthetic streams. multi-thread comes after this stays green. continuum stubs not hooked yet — discrete truth first.</p>
             <p class="journal-note">related: orderflow continuum lab</p>
           </article>
-
-
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
+              <time datetime="2026-09-14">2026-09-14</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>neuralsde — diffusion recovery stress test</h4>
+            <p>trained with path mse alone on a state-dependent diffusion process: trajectories looked plausible, learned diffusion profile did not. added explicit moment / variance terms to the objective and re-ran. recovery improved on the synthetic truth diffusion scale; still not exact likelihood, and the readme says so.</p>
+            <p class="journal-note">related: neuralsde</p>
+          </article>
 <article class="journal-entry" data-tags="broke">
             <div class="journal-meta">
               <time datetime="2026-09-13">2026-09-13</time>
@@ -1737,8 +1723,6 @@
             <p>a deliberately skewed mesh produced negative jacobians at some gauss points and the stiffness assembly wrote garbage. added mesh-quality preflight: reject or warn on min det(J) ≤ 0 and extreme aspect ratios before solve. unit test ships a crushed quad that must fail the quality gate.</p>
             <p class="journal-note">related: computational mechanics engine</p>
           </article>
-
-
 <article class="journal-entry" data-tags="debug">
             <div class="journal-meta">
               <time datetime="2026-09-12">2026-09-12</time>
@@ -1749,8 +1733,6 @@
             <p>also checked the radial split (inner 70 % vs outer). outer-region mae was consistently higher. training only on joint-space samples already under-represents the boundary a bit; rejection sampling in the annulus might help later.</p>
             <p class="journal-note">related: neural ik lab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-11">2026-09-11</time>
@@ -1760,8 +1742,6 @@
             <p>structured mesh → quad4 assembly → simplicial ldlt → tip displacement. order of magnitude matches beam theory on a slender case. report writer dumps max |u| and a crude von mises preview from gauss-point recovery.</p>
             <p class="journal-note">related: computational mechanics engine</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-10">2026-09-10</time>
@@ -1771,8 +1751,6 @@
             <p>defined order event records (ns timestamp, side, price, size, type) and a seeded generator for limit/cancel/market streams. replay path reads the same schema so live synthetic and file replay share one ingress.</p>
             <p class="journal-note">related: orderflow continuum lab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-09">2026-09-09</time>
@@ -1782,8 +1760,6 @@
             <p>equation numbering skips fixed dofs; reduced K and f build cleanly for a clamped cantilever root. free-free mesh without bc correctly stays singular — caught by a deliberate test that expects solver failure without supports.</p>
             <p class="journal-note">related: computational mechanics engine</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-08">2026-09-08</time>
@@ -1793,8 +1769,6 @@
             <p>inventory, temporary impact, and adverse-selection cost in a simplified episode. twap baseline executes evenly; market baseline dumps remaining size. reward shaped so naive aggression is punished. this is the control sandbox for later sac experiments — not live trading.</p>
             <p class="journal-note">related: continuum-lob</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-08">2026-09-08</time>
@@ -1804,8 +1778,6 @@
             <p>cmake layout, ofcl namespaces, yaml config stub, and a trivial single-threaded book that only supports add at best bid/ask. research question written down before continuum metaphors get ahead of the discrete engine.</p>
             <p class="journal-note">related: orderflow continuum lab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-08">2026-09-08</time>
@@ -1816,8 +1788,6 @@
             <p>this is the behavior we wanted for operational honesty — don’t invent a bearing label if the model never saw bearings.</p>
             <p class="journal-note">related: ai machine failure investigator</p>
           </article>
-
-          
 <article class="journal-entry" data-tags="debug">
             <div class="journal-meta">
               <time datetime="2026-09-08">2026-09-08</time>
@@ -1827,8 +1797,6 @@
             <p>explicit staggered coupling blew up when the structure was light relative to the displaced fluid. residuals on the interface force grew each substep. switched that case to a strongly coupled iteration with a residual tolerance. documented the density-ratio regime where explicit is not enough.</p>
             <p class="journal-note">related: continuumx</p>
           </article>
-
-
 <article class="journal-entry" data-tags="question">
             <div class="journal-meta">
               <time datetime="2026-09-07">2026-09-07</time>
@@ -1838,8 +1806,6 @@
             <p>opening a hybrid lob + continuum lab. discrete matching stays authoritative; continuum layer is for pressure/stress fields, visualization, and residual fidelity — not a fantasy matching engine. if the analogy cannot be measured, it does not ship.</p>
             <p class="journal-note">related: orderflow continuum lab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="debug">
             <div class="journal-meta">
               <time datetime="2026-09-07">2026-09-07</time>
@@ -1849,8 +1815,6 @@
             <p>parent-domain dN/dξ were fine; multiplying by inverse jacobian had a transpose error that broke constant-strain patch checks. fixed the gradient transform; partition-of-unity and linear-field reproduction tests now pass.</p>
             <p class="journal-note">related: computational mechanics engine</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-06">2026-09-06</time>
@@ -1860,8 +1824,6 @@
             <p>arithmetic asian with geometric control under bs dynamics: variance drop matched textbook behavior. good regression anchor before adaptive refinement experiments.</p>
             <p class="journal-note">related: adaptive mesh monte carlo engine</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-05">2026-09-05</time>
@@ -1872,8 +1834,6 @@
             <p>no clear “neural is more robust” story at these levels. the network just degrades gracefully instead of failing hard. still useful as a controlled comparison.</p>
             <p class="journal-note">related: neural ik lab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-04">2026-09-04</time>
@@ -1883,8 +1843,6 @@
             <p>rectangle and cantilever generators produce node/element arrays with boundary sets. 2×2 gauss–legendre integrates bilinears as expected; unit test integrates a polynomial on the parent element to machine precision.</p>
             <p class="journal-note">related: computational mechanics engine</p>
           </article>
-
-          
 <article class="journal-entry" data-tags="debug">
             <div class="journal-meta">
               <time datetime="2026-09-04">2026-09-04</time>
@@ -1894,8 +1852,6 @@
             <p>cash was right; inventory mark used the wrong side of the spread for the mid. flipped the mark convention and the smoke mm’s end-of-run equity lined up with cash plus inventory at mid. unit test now checks that identity.</p>
             <p class="journal-note">related: exchangelab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="broke">
             <div class="journal-meta">
               <time datetime="2026-09-03">2026-09-03</time>
@@ -1906,8 +1862,6 @@
             <p>lesson: coupling two timescales means the faster thermal loop needs the tighter step even if power flow is slow.</p>
             <p class="journal-note">related: climate infrastructure resilience simulator</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-02">2026-09-02</time>
@@ -1917,8 +1871,6 @@
             <p>cmake app boots, eigen linked, voigt isotropic C(E, ν) for plane stress/strain. no elements yet — constitutive unit tests only. scope locked: educational pipeline visibility over feature breadth.</p>
             <p class="journal-note">related: computational mechanics engine</p>
           </article>
-
-          
 <article class="journal-entry" data-tags="debug">
             <div class="journal-meta">
               <time datetime="2026-09-02">2026-09-02</time>
@@ -1928,8 +1880,6 @@
             <p>polynomial interactions were nearly collinear after poor scaling. sequential thresholding flipped which term survived across nearby noise seeds. fixed column scaling and added a condition-number diagnostic before regression. identifiability note written into the report template.</p>
             <p class="journal-note">related: equationfoundry</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-09-01">2026-09-01</time>
@@ -1939,8 +1889,6 @@
             <p>recorded global seed, path-id ranges, openmp schedule, compiler, and reduction mode. rerun matched bitwise on the same linux/gcc profile; cross-machine numerical-equivalence mode documented with tolerances.</p>
             <p class="journal-note">related: adaptive mesh monte carlo engine</p>
           </article>
-
-
 <article class="journal-entry" data-tags="broke">
             <div class="journal-meta">
               <time datetime="2026-09-01">2026-09-01</time>
@@ -1951,9 +1899,7 @@
             <p>before the fix, severity estimates for gear faults looked randomly bad at idle-speed scenarios even though time-domain kurtosis still moved.</p>
             <p class="journal-note">related: ai machine failure investigator</p>
           </article>
-
-
-          <article class="journal-entry" data-tags="experiment">
+<article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-08-30">2026-08-30</time>
               <span class="journal-tag tag-experiment">experiment</span>
@@ -1962,7 +1908,6 @@
             <p>integrated the deterministic drift from a quiet initial condition. states stayed bounded on the baseline parameter set. shared drift function locked so sde experiments cannot silently diverge from the ode definition.</p>
             <p class="journal-note">related: macrodynamics</p>
           </article>
-
 <article class="journal-entry" data-tags="question">
             <div class="journal-meta">
               <time datetime="2026-08-29">2026-08-29</time>
@@ -1972,8 +1917,6 @@
             <p>opening a short intensive c++20 fea / continuum-mechanics suite. goal is not to beat commercial codes; goal is assumptions → mesh → constitutive → assembly → solve → recovery → verification in one readable tree. if a module cannot be explained, it should not ship.</p>
             <p class="journal-note">related: computational mechanics engine</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-08-28">2026-08-28</time>
@@ -1983,8 +1926,15 @@
             <p>minimal fourier neural operator stack: lift → spectral conv blocks → project. untrained forward pass on synthetic density fields for shape/dtype checks. training data will come from fv rollouts, not from discrete ticks directly.</p>
             <p class="journal-note">related: continuum-lob</p>
           </article>
-
-
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
+              <time datetime="2026-08-28">2026-08-28</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>neuralsde — regime showcase config</h4>
+            <p>regime_showcase.toml drives a switching synthetic process against a regime-unaware neural model on purpose. the point is to watch calibration and residual structure degrade when the model class cannot represent the switch — not to hide the misspecification.</p>
+            <p class="journal-note">related: neuralsde</p>
+          </article>
 <article class="journal-entry" data-tags="question">
             <div class="journal-meta">
               <time datetime="2026-08-27">2026-08-27</time>
@@ -1995,8 +1945,6 @@
             <p>for this release sticking with single-branch + explicit documentation of the choice. multi-head is on the roadmap, not half-implemented.</p>
             <p class="journal-note">related: neural ik lab</p>
           </article>
-
-          
 <article class="journal-entry" data-tags="debug">
             <div class="journal-meta">
               <time datetime="2026-08-25">2026-08-25</time>
@@ -2007,8 +1955,6 @@
             <p>wrote that case into the methodology docs so future users do not treat pairwise agreement as a pass.</p>
             <p class="journal-note">related: veritaslab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="question">
             <div class="journal-meta">
               <time datetime="2026-08-24">2026-08-24</time>
@@ -2019,8 +1965,6 @@
             <p>docs now state the performance definition next to every metric table so comparisons stay honest.</p>
             <p class="journal-note">related: climate infrastructure resilience simulator</p>
           </article>
-
-
 <article class="journal-entry" data-tags="question">
             <div class="journal-meta">
               <time datetime="2026-08-22">2026-08-22</time>
@@ -2031,8 +1975,6 @@
             <p>still open whether to add a separate edge type for dynamically confirmed behaviors versus static-only hints.</p>
             <p class="journal-note">related: ai cybersecurity research laboratory</p>
           </article>
-
-
 <article class="journal-entry" data-tags="broke">
             <div class="journal-meta">
               <time datetime="2026-08-20">2026-08-20</time>
@@ -2042,8 +1984,6 @@
             <p>goal-oriented indicator on too few paths refined different cells every batch. increased pilot sample size before refinement decisions and smoothed indicators across batches. negative result logged: adaptation without enough statistics is worse than uniform.</p>
             <p class="journal-note">related: adaptive mesh monte carlo engine</p>
           </article>
-
-
 <article class="journal-entry" data-tags="broke">
             <div class="journal-meta">
               <time datetime="2026-08-19">2026-08-19</time>
@@ -2054,8 +1994,6 @@
             <p>switched evaluation to angular distance with wrap-to-π and kept the training loss in the normalized joint space used by the dataset. also added an optional fk consistency loss term for later experiments. numbers finally lined up between joint metrics and position metrics.</p>
             <p class="journal-note">related: neural ik lab</p>
           </article>
-
-          
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-08-18">2026-08-18</time>
@@ -2065,8 +2003,6 @@
             <p>reduced-order beam with geometric nonlinearity under a tip load. large-deflection static solution is stiffer than the linear beam, as expected. unit test locks the small-deflection limit against the linear formula so the nonlinear path cannot silently regress.</p>
             <p class="journal-note">related: continuumx</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-08-16">2026-08-16</time>
@@ -2077,8 +2013,6 @@
             <p>useful split to keep in the narrative: acute cascade risk vs cumulative life consumption.</p>
             <p class="journal-note">related: climate infrastructure resilience simulator</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-08-14">2026-08-14</time>
@@ -2089,8 +2023,15 @@
             <p>sensitivity field was computed with the adjoint method; each volume step took 42–48 oc iterations to reach a relative change below 1e-4. the 0.35 volume design produced the cleanest load path (two primary struts meeting at ~38° from the wall), while 0.55 started filling secondary members that contributed less than 4 % to the final stiffness gain.</p>
             <p class="journal-note">related: fea generative cto engine</p>
           </article>
-
-
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
+              <time datetime="2026-08-12">2026-08-12</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>neuralsde — distribution shift suite</h4>
+            <p>train on one parameter region, evaluate on shifted drift, diffusion scale, and initial-condition ranges. coverage of predictive intervals dropped under the stronger shifts while path mse sometimes stayed flattering. run_distribution_shift.jl records both so shift failure is visible.</p>
+            <p class="journal-note">related: neuralsde</p>
+          </article>
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-08-11">2026-08-11</time>
@@ -2101,8 +2042,6 @@
             <p>pseudoinverse without damping occasionally spiked near θ2 ≈ 0. λ ≈ 0.1 on dls kept the joint steps reasonable. transpose method needs more iterations and a smaller step size to stay stable.</p>
             <p class="journal-note">related: neural ik lab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-08-10">2026-08-10</time>
@@ -2113,8 +2052,6 @@
             <p>full set won on f1 for the labeled faults; vibration-only remained a respectable minimum viable sensor package.</p>
             <p class="journal-note">related: ai machine failure investigator</p>
           </article>
-
-
 <article class="journal-entry" data-tags="broke">
             <div class="journal-meta">
               <time datetime="2026-08-09">2026-08-09</time>
@@ -2125,8 +2062,6 @@
             <p>the global stiffness matrix for the refined shoulder alone was already ~1.8e6 dofs with a nnz of about 2.4e7 in csr. assembly in pure numpy allocated three dense temporary buffers before the sparse conversion; that was the real leak. rewriting the local-to-global scatter to write directly into a pre-allocated coo triplet cut peak rss by roughly half on a smaller test mesh.</p>
             <p class="journal-note">related: 2R planar robot paddle</p>
           </article>
-
-          
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-08-06">2026-08-06</time>
@@ -2136,8 +2071,6 @@
             <p>dropped the true nonlinear term from the candidate library on purpose. sparse regression returned a dense polynomial surrogate that fit derivatives and then failed on a longer held-out trajectory. that failure is the result: a good derivative fit is not a governing equation.</p>
             <p class="journal-note">related: equationfoundry</p>
           </article>
-
-          
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-08-04">2026-08-04</time>
@@ -2147,8 +2080,6 @@
             <p>d2q9 bgk on a periodic shear wave. measured decay matched the viscosity implied by the relaxation time within the expected truncation. c++ kernel and python reference agree on the same lattice. this is the fluid baseline before any structure is attached.</p>
             <p class="journal-note">related: continuumx</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-08-03">2026-08-03</time>
@@ -2158,8 +2089,6 @@
             <p>cholesky of correlation matrix, heston variance floor, and pathwise dual seed through the sde step. matched known mean variance trajectory on a long pilot.</p>
             <p class="journal-note">related: adaptive mesh monte carlo engine</p>
           </article>
-
-          
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-08-02">2026-08-02</time>
@@ -2169,8 +2098,6 @@
             <p>optional per-agent delay before an order hits the book. equal seeds without latency still match the baseline; with latency the fill sequence changes in the expected direction (late cancels lose priority). python analysis reads the same csv/json the c++ engine writes — no mock engine for published numbers.</p>
             <p class="journal-note">related: exchangelab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-07-28">2026-07-28</time>
@@ -2180,8 +2107,6 @@
             <p>event-driven book emits limits/cancels/markets; gaussian and histogram kernels map depth to ρ_bid/ρ_ask on a price grid. mass conservation under pure cancel/add checked within kernel truncation error. this is the shared dna with orderflow continuum — continuum-lob keeps the discrete truth path explicit.</p>
             <p class="journal-note">related: continuum-lob</p>
           </article>
-
-
 <article class="journal-entry" data-tags="debug">
             <div class="journal-meta">
               <time datetime="2026-07-28">2026-07-28</time>
@@ -2191,8 +2116,6 @@
             <p>the analytical 2R ik solution flips the elbow configuration when the target approaches the outer reach circle. numerical solver was oscillating between the two configurations because the jacobian determinant passed through zero. added a soft barrier on the configuration variable and a small hysteresis term; still need a proper damped least-squares fallback.</p>
             <p>det(J) dropped below 1e-4 inside a 3 mm band of the reachable limit. the hysteresis keeps the last valid elbow choice until the target moves back more than 5 mm inside the workspace. damped least-squares with λ = 0.02 still produces a continuous joint trajectory across that band; the residual cartesian error stays under 0.4 mm in the current test set.</p>
           </article>
-
-
 <article class="journal-entry" data-tags="debug">
             <div class="journal-meta">
               <time datetime="2026-07-25">2026-07-25</time>
@@ -2203,8 +2126,15 @@
             <p>after the fix, anomaly scores on healthy data tightened and the previous “too good” separation disappeared — which is the honest outcome.</p>
             <p class="journal-note">related: ai machine failure investigator</p>
           </article>
-
-
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
+              <time datetime="2026-07-25">2026-07-25</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>neuralsde — calibration diagnostics v0</h4>
+            <p>first pass at interval coverage and residual-moment checks on held-out synthetic paths. miscalibration showed up even when training loss had plateaued. this is the core scientific claim of the repo in miniature: trajectory fit ≠ calibrated stochastic dynamics.</p>
+            <p class="journal-note">related: neuralsde</p>
+          </article>
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-07-22">2026-07-22</time>
@@ -2215,8 +2145,6 @@
             <p>normalization was essential; without it the network spent early epochs just learning the scale of the joint angles. train/val curves tracked each other after that.</p>
             <p class="journal-note">related: neural ik lab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="question">
             <div class="journal-meta">
               <time datetime="2026-07-21">2026-07-21</time>
@@ -2226,8 +2154,6 @@
             <p>after applying the heaviside projection the actual material volume drifts by 1–3 % relative to the prescribed fraction. literature suggests a volume-preserving projection or a simple post-correction step. not sure yet which approach will stay stable when the design domain has non-design solid regions.</p>
             <p>the drift is largest on coarse meshes (h ≈ 1.5 r_min) and shrinks as the mesh is refined, which points to the discrete filter kernel rather than the continuous projection formula. a binary search on the projection threshold that re-enforces the volume constraint after each continuation step on β looks promising; still need to check whether that search interacts badly with the oc update rule.</p>
           </article>
-
-          
 <article class="journal-entry" data-tags="question">
             <div class="journal-meta">
               <time datetime="2026-07-20">2026-07-20</time>
@@ -2238,8 +2164,6 @@
             <p>independently correct fluid and structure solvers can still produce a wrong coupled result. interface operators, coupling residuals, and mass/momentum/energy diagnostics are first-class. not a production multiphysics package.</p>
             <p class="journal-note">related: continuumx</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-07-18">2026-07-18</time>
@@ -2250,8 +2174,6 @@
             <p>next step is injecting imbalance, misalignment, and bearing faults with controllable severity so supervised and unsupervised paths share the same ground truth.</p>
             <p class="journal-note">related: ai machine failure investigator</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-07-15">2026-07-15</time>
@@ -2261,8 +2183,6 @@
             <p>continuity + momentum-like system on a 1d price mesh with rusanov flux and cfl control. linear pressure p=c²ρ first. conservation of integrated ρ under zero source holds to machine precision on periodic tests. stochastic forcing S_ρ/S_u stubs for later.</p>
             <p class="journal-note">related: continuum-lob</p>
           </article>
-
-
 <article class="journal-entry" data-tags="debug">
             <div class="journal-meta">
               <time datetime="2026-07-15">2026-07-15</time>
@@ -2273,9 +2193,7 @@
             <p>also tightened the reachable check with a small tolerance so boundary points don’t get marked unreachable from floating-point noise.</p>
             <p class="journal-note">related: neural ik lab</p>
           </article>
-
-          
-          <article class="journal-entry" data-tags="experiment">
+<article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-07-15">2026-07-15</time>
               <span class="journal-tag tag-experiment">experiment</span>
@@ -2284,7 +2202,6 @@
             <p>c++ susceptance network boots from yaml: buses, corridors, transformers, data-center load bus. removing a corridor redistributes flow; overload flags trip on the expected path under inflated demand. python orchestration reads the same result tables the core writes.</p>
             <p class="journal-note">related: aigridtwin</p>
           </article>
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-07-14">2026-07-14</time>
@@ -2294,8 +2211,6 @@
             <p>integral / weak-form regression on the same noisy pendulum. avoided explicit derivative amplification. recovered the dominant terms with less spurious structure than the finite-difference path. still a prototype — not claiming it dominates sindy in every regime.</p>
             <p class="journal-note">related: equationfoundry</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-07-12">2026-07-12</time>
@@ -2306,8 +2221,6 @@
             <p>step response on joint 1 (0 → 45°) settled in 0.38 s with 9 % overshoot after the retune. the residual offset is approximately 0.7° and scales with the cosine of the shoulder angle, which matches the expected gravity torque profile. a static gravity term using the measured link masses removed most of it; the leftover is probably cable stretch and gearbox compliance.</p>
             <p class="journal-note">related: 2R planar robot paddle</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-07-09">2026-07-09</time>
@@ -2318,8 +2231,6 @@
             <p>this is the skeleton the rest of the experiment suite hangs on.</p>
             <p class="journal-note">related: climate infrastructure resilience simulator</p>
           </article>
-
-
 <article class="journal-entry" data-tags="broke">
             <div class="journal-meta">
               <time datetime="2026-07-08">2026-07-08</time>
@@ -2330,8 +2241,15 @@
             <p>report marks dynamic evidence incomplete rather than inventing a finding from a partial run.</p>
             <p class="journal-note">related: ai cybersecurity research laboratory</p>
           </article>
-
-
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
+              <time datetime="2026-07-08">2026-07-08</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>neuralsde — moment-matching term in the loss</h4>
+            <p>path mse alone let diffusion error hide inside drift compensation on discrete observations. added empirical moment penalties on increments so the training signal cares about variance structure, not only mean path shape. not a substitute for a true likelihood — a pragmatic pressure toward better diffusion recovery.</p>
+            <p class="journal-note">related: neuralsde</p>
+          </article>
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-07-05">2026-07-05</time>
@@ -2341,8 +2259,6 @@
             <p>european call under bs matched analytical within sampling error; antithetic on. this is the unit-test-level anchor for the whole engine.</p>
             <p class="journal-note">related: adaptive mesh monte carlo engine</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-07-02">2026-07-02</time>
@@ -2353,8 +2269,6 @@
             <p>started scaffolding the dataset generator and the mlp wrapper. goal is a fair comparison, not a demo that only shows neural succeeding.</p>
             <p class="journal-note">related: neural ik lab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="broke">
             <div class="journal-meta">
               <time datetime="2026-06-30">2026-06-30</time>
@@ -2365,8 +2279,6 @@
             <p>chrome’s v8 heap limit was the hard stop; the cg residual vector alone was fine, but the element-wise assembly loop created thousands of temporary typed arrays that never got collected fast enough. moving the entire assembly + solve into one worker and transferring the result buffer with postMessage({…}, [buffer]) kept the main thread responsive even at 18k elements.</p>
             <p class="journal-note">related: fea playground 2D</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-06-28">2026-06-28</time>
@@ -2377,8 +2289,6 @@
             <p>success means controllable ground truth, reproducible ablations, and investigation output that can abstain — not a single softmax bar chart.</p>
             <p class="journal-note">related: ai machine failure investigator</p>
           </article>
-
-
 <article class="journal-entry" data-tags="question">
             <div class="journal-meta">
               <time datetime="2026-06-26">2026-06-26</time>
@@ -2389,8 +2299,6 @@
             <p>scope for v0: one robot, analytical + numerical + neural, honest metrics, no inflated accuracy numbers.</p>
             <p class="journal-note">related: neural ik lab</p>
           </article>
-
-          
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-06-22">2026-06-22</time>
@@ -2400,8 +2308,15 @@
             <p>wired markout windows on fills. under the idealized smoke config markouts sit near zero after the spread is captured. next step is adding a simple informed-flow agent so adverse selection shows up in the markout curve instead of only in cash.</p>
             <p class="journal-note">related: exchangelab</p>
           </article>
-
-
+<article class="journal-entry" data-tags="broke">
+            <div class="journal-meta">
+              <time datetime="2026-06-22">2026-06-22</time>
+              <span class="journal-tag tag-broke">broke</span>
+            </div>
+            <h4>neuralsde — low path mse, wrong diffusion</h4>
+            <p>early neural drift + free diffusion training hit low path mse on ou-like data while the implied conditional variance was off by a wide margin. logged as a design lesson, not a one-off bug: the objective was under-specified for the scientific question. pushed the moment/calibration work up the priority list.</p>
+            <p class="journal-note">related: neuralsde</p>
+          </article>
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-06-18">2026-06-18</time>
@@ -2411,8 +2326,6 @@
             <p>linear, nonlinear, and saturating p(ρ) switches in the continuum solver. saturating form avoids runaway pressure when coarse-graining piles mass near the touch. still a modeling knob — not calibrated to a venue.</p>
             <p class="journal-note">related: continuum-lob</p>
           </article>
-
-
 <article class="journal-entry" data-tags="debug">
             <div class="journal-meta">
               <time datetime="2026-06-18">2026-06-18</time>
@@ -2423,9 +2336,7 @@
             <p>the original code applied the impulse after a position-level penetration correction, which injected a small amount of kinetic energy each impact. switching to a velocity-level non-penetration constraint with the same e = 1 map removed the artificial source. energy now oscillates within ±0.03 % over a 30 s window at dt = 1/240.</p>
             <p class="journal-note">related: dynamics simulations (ds1)</p>
           </article>
-
-          
-          <article class="journal-entry" data-tags="question">
+<article class="journal-entry" data-tags="question">
             <div class="journal-meta">
               <time datetime="2026-06-18">2026-06-18</time>
               <span class="journal-tag tag-question">question</span>
@@ -2434,7 +2345,6 @@
             <p>opening a research twin for ai data-center demand against a simplified regional network. utilization and cooling drive facility power; dc power flow and transformer thermals carry network stress; optional feedback can cap workload. synthetic geography only. if the coupling cannot be explained, it does not ship.</p>
             <p class="journal-note">related: aigridtwin</p>
           </article>
-
 <article class="journal-entry" data-tags="broke">
             <div class="journal-meta">
               <time datetime="2026-06-16">2026-06-16</time>
@@ -2444,8 +2354,6 @@
             <p>finite differences on a moderately noisy damped pendulum invented extra polynomial terms and the integrated model diverged. switched that case to local polynomial derivative estimates and a higher threshold. residual structure still showed the noise floor — reported instead of forced clean.</p>
             <p class="journal-note">related: equationfoundry</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-06-12">2026-06-12</time>
@@ -2455,8 +2363,15 @@
             <p>internal state variable with relaxation update beside spot sde. docs stress mathematical analogy only — not viscoelastic markets. smoke test: state evolves, price still finite.</p>
             <p class="journal-note">related: adaptive mesh monte carlo engine</p>
           </article>
-
-          
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
+              <time datetime="2026-06-10">2026-06-10</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>neuralsde — lux drift and diffusion heads</h4>
+            <p>lux networks for drift and for diffusion (constant, diagonal, state-dependent variants). componentarrays for parameters. first joint train loop on synthetic ou paths with fixed euler–maruyama discretisation. zygote through the path for the mean-square path loss.</p>
+            <p class="journal-note">related: neuralsde</p>
+          </article>
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-06-08">2026-06-08</time>
@@ -2466,8 +2381,6 @@
             <p>yaml config, seed, python version, os, cpu recorded with the report. reload + re-execute compares outputs within declared tolerances. bitwise identity across platforms is explicitly not claimed.</p>
             <p class="journal-note">related: veritaslab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-06-05">2026-06-05</time>
@@ -2477,8 +2390,6 @@
             <p>added a simple length-scale control via the density filter radius and a morphological closing operation. the resulting designs look more printable, but compliance increased ~8 % compared with the unconstrained run at the same volume fraction. acceptable trade-off for the current hardware constraints.</p>
             <p>closing radius was set to 1.2× the intended minimum member width. on the cantilever benchmark the thin secondary struts disappeared and the primary members thickened by roughly one filter radius. the compliance penalty is consistent with the loss of those secondary paths; for the physical prints the thicker members are worth the stiffness cost.</p>
           </article>
-
-
 <article class="journal-entry" data-tags="debug">
             <div class="journal-meta">
               <time datetime="2026-06-02">2026-06-02</time>
@@ -2489,8 +2400,6 @@
             <p>cascade logs now show intentional service loss instead of linear-algebra exceptions.</p>
             <p class="journal-note">related: climate infrastructure resilience simulator</p>
           </article>
-
-
 <article class="journal-entry" data-tags="debug">
             <div class="journal-meta">
               <time datetime="2026-05-28">2026-05-28</time>
@@ -2501,8 +2410,15 @@
             <p>serialized investigation fixtures now round-trip cleanly under the mock reasoner.</p>
             <p class="journal-note">related: ai cybersecurity research laboratory</p>
           </article>
-
-
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
+              <time datetime="2026-05-28">2026-05-28</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>neuralsde — synthetic process generators</h4>
+            <p>ornstein–uhlenbeck, geometric brownian motion, and a state-dependent diffusion toy under stablediff eq / sciml. stablerngs for seeds. generate_data.jl writes trajectories and parameter sidecars so train and eval load the same truth.</p>
+            <p class="journal-note">related: neuralsde</p>
+          </article>
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-05-25">2026-05-25</time>
@@ -2512,8 +2428,6 @@
             <p>path-level parallel for over path ids; static schedule in strict mode for determinism. speedup decent on 16 cores for independent payoffs.</p>
             <p class="journal-note">related: adaptive mesh monte carlo engine</p>
           </article>
-
-
 <article class="journal-entry" data-tags="question">
             <div class="journal-meta">
               <time datetime="2026-05-22">2026-05-22</time>
@@ -2523,8 +2437,6 @@
             <p>marching cubes on the 0.5 isosurface produces a noisy mesh that needs heavy remeshing. looking at openvdb level-set methods and at simply thresholding then running a constrained laplacian smooth. still open — current pipeline is functional but ugly.</p>
             <p>the noise is worst where the density gradient is shallow (gray regions that the projection never fully eliminated). a short diffusion of the density field before the isosurface extract reduces the high-frequency roughness, but it also erodes thin members. a constrained smooth that freezes vertices already near 0 or 1 might be the better route.</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-05-20">2026-05-20</time>
@@ -2534,9 +2446,7 @@
             <p>optional muscl slope limiting on the continuum density/velocity before rusanov flux. reduces smearing of sharp queue walls vs first-order godunov. cfl tightened slightly; conservation tests still green.</p>
             <p class="journal-note">related: continuum-lob</p>
           </article>
-
-          
-          <article class="journal-entry" data-tags="experiment">
+<article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-05-20">2026-05-20</time>
               <span class="journal-tag tag-experiment">experiment</span>
@@ -2545,7 +2455,6 @@
             <p>julia package layout, five-state vector type, parameter struct, and a trivial euler step for smoke tests. research question written down: study nonlinear macro-financial dynamics with honest stability and recovery diagnostics — not a forecasting product.</p>
             <p class="journal-note">related: macrodynamics</p>
           </article>
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-05-18">2026-05-18</time>
@@ -2556,8 +2465,15 @@
             <p>useful as a baseline, not as a strategy claim.</p>
             <p class="journal-note">related: exchangelab</p>
           </article>
-
-
+<article class="journal-entry" data-tags="question">
+            <div class="journal-meta">
+              <time datetime="2026-05-12">2026-05-12</time>
+              <span class="journal-tag tag-question">question</span>
+            </div>
+            <h4>neuralsde — start: neural sdes that stay statistically honest</h4>
+            <p>opening a julia scientific-ml lab for neural stochastic differential equations. the research question is not “can a network fit paths.” it is whether learned drift and diffusion remain calibrated, recover conditional structure, and fail visibly under distribution shift. classical baselines and synthetic truth stay first-class. not a trading system.</p>
+            <p class="journal-note">related: neuralsde</p>
+          </article>
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-05-10">2026-05-10</time>
@@ -2567,8 +2483,6 @@
             <p>forward-mode dual through gbm step and payoff; delta matched fd within tolerance on smooth european. infrastructure for greeks is real now.</p>
             <p class="journal-note">related: adaptive mesh monte carlo engine</p>
           </article>
-
-
 <article class="journal-entry" data-tags="broke">
             <div class="journal-meta">
               <time datetime="2026-05-09">2026-05-09</time>
@@ -2579,8 +2493,6 @@
             <p>the crack initiated at the layer interface roughly 0.6 mm above the fillet radius. tensile coupon tests on the same filament and print settings gave an interlayer strength of only ~18 MPa versus ~48 MPa in the filament direction. applying a 0.4 knockdown to the allowable stress brings the predicted and observed failure loads into agreement.</p>
             <p class="journal-note">related: 2R planar robot paddle</p>
           </article>
-
-          
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-05-04">2026-05-04</time>
@@ -2590,8 +2502,6 @@
             <p>synthetic linear oscillator, known ground truth kept separate from discovery. sequential thresholded least squares recovered the expected stiffness and damping terms at low noise. coefficients in original units after unscaling. short-time trajectory error small; long integration still tracked.</p>
             <p class="journal-note">related: equationfoundry</p>
           </article>
-
-          
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-04-28">2026-04-28</time>
@@ -2602,8 +2512,6 @@
             <p>results are machine-dependent. not presenting them as universal complexity bounds.</p>
             <p class="journal-note">related: veritaslab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="debug">
             <div class="journal-meta">
               <time datetime="2026-04-27">2026-04-27</time>
@@ -2613,8 +2521,6 @@
             <p>the custom c++ coo → csr converter was writing the last column index one past the end on meshes whose node count was not a multiple of the block size. valgrind caught it only under a specific mesh. fixed and added a unit test that checks Σ K_ij against the dense reference for a 3-element patch.</p>
             <p>the bug lived in the exclusive-scan that builds the row pointer array: when n % block != 0 the final partial block wrote past indptr[n]. the unit test now builds a 3-element patch, converts, and asserts that the frobenius norm of (K_sparse − K_dense) is below 1e-12. caught two similar edge cases after the first fix.</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-04-22">2026-04-22</time>
@@ -2624,8 +2530,6 @@
             <p>kept ρ_bid and ρ_ask as separate fields instead of a single signed density. collapsing sides lost too much queue asymmetry for any later execution story. docs note the information trade-off explicitly.</p>
             <p class="journal-note">related: continuum-lob</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-04-20">2026-04-20</time>
@@ -2635,8 +2539,6 @@
             <p>local time-step residual proxy on a coarse uniform grid; plots show elevation near barrier monitoring dates. not a full adjoint yet — labeled simplified goal-oriented indicator in docs.</p>
             <p class="journal-note">related: adaptive mesh monte carlo engine</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-04-18">2026-04-18</time>
@@ -2647,8 +2549,6 @@
             <p>this is the behavior we want: correlation, not first-alert-wins.</p>
             <p class="journal-note">related: ai cybersecurity research laboratory</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-04-11">2026-04-11</time>
@@ -2659,8 +2559,6 @@
             <p>the open-loop eigenvalues of the linearized system sit at approximately +2.1, +0.8, −1.4 (1/s). lqr with Q = diag(10,10,10,1,1,1) and R = I moved all poles into the left half-plane with a minimum real part of −1.7. the independent pids could stabilize the first mode but left a lightly damped oscillation on the relative angles between the outer pendulums.</p>
             <p class="journal-note">related: dynamics simulations (ds12)</p>
           </article>
-
-          
 <article class="journal-entry" data-tags="question">
             <div class="journal-meta">
               <time datetime="2026-04-08">2026-04-08</time>
@@ -2671,8 +2569,6 @@
             <p>not black-box curve fitting. if the library is wrong or the derivatives are garbage, the report should say so instead of returning a confident equation.</p>
             <p class="journal-note">related: equationfoundry</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-04-05">2026-04-05</time>
@@ -2682,8 +2578,6 @@
             <p>cholesky of Σ, diagnostics for near-singular correlation, and basket payoff smoke test. failed pd matrices rejected at config load.</p>
             <p class="journal-note">related: adaptive mesh monte carlo engine</p>
           </article>
-
-
 <article class="journal-entry" data-tags="question">
             <div class="journal-meta">
               <time datetime="2026-03-29">2026-03-29</time>
@@ -2693,8 +2587,6 @@
             <p>some of the intermediate density fields produce highly skewed elements near the solid-void boundary. the compliance still converges, but the stress recovery looks suspicious. need a clearer criterion (jacobian quality? condition number of local K?) before trusting the stress plots on optimized geometries.</p>
             <p>elements with min(jacobian) / max(jacobian) below ~0.15 start showing stress peaks that move when the mesh is refined, which is a classic sign of discretization error rather than a real stress concentration. a simple quality filter that flags those elements and excludes them from the stress plot is a temporary fix; a better long-term approach is to remesh the 0.5 isosurface before the final stress pass.</p>
           </article>
-
-          
 <article class="journal-entry" data-tags="debug">
             <div class="journal-meta">
               <time datetime="2026-03-22">2026-03-22</time>
@@ -2704,8 +2596,6 @@
             <p>a cancel-during-match path left a crossed book in a debug build. invariant check (no crossed book, queue totals match remaining qty, unique live ids) caught it. fixed the residual quantity accounting on market orders that exhaust a level.</p>
             <p class="journal-note">related: exchangelab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-03-20">2026-03-20</time>
@@ -2715,8 +2605,6 @@
             <p>cmake, discrete lob core, and continuum field containers stand up. research question written: can coarse-grained continuum fields + operator learning help study execution dynamics without replacing discrete matching? early months stay classical (lob + fv); neural operators come later on purpose.</p>
             <p class="journal-note">related: continuum-lob</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-03-15">2026-03-15</time>
@@ -2726,8 +2614,6 @@
             <p>deterministic stream ids per path, european and geometric asian payoffs registered, online mean/var. cmake app runs a tiny bs european end-to-end.</p>
             <p class="journal-note">related: adaptive mesh monte carlo engine</p>
           </article>
-
-
 <article class="journal-entry" data-tags="broke">
             <div class="journal-meta">
               <time datetime="2026-03-14">2026-03-14</time>
@@ -2738,8 +2624,6 @@
             <p>mediump on the tested mali gpu effectively gave about 10 bits of mantissa. density values that differed by less than ~0.002 collapsed to the same color band, which made the continuation on β look frozen even though the cpu-side densities were still changing. highp restored smooth gradients; the performance hit was negligible for a full-screen quad.</p>
             <p class="journal-note">related: fea playground 2D</p>
           </article>
-
-
 <article class="journal-entry" data-tags="question">
             <div class="journal-meta">
               <time datetime="2026-03-08">2026-03-08</time>
@@ -2750,8 +2634,6 @@
             <p>unit tests cover energy balance signs and steady-state ua behavior.</p>
             <p class="journal-note">related: climate infrastructure resilience simulator</p>
           </article>
-
-
 <article class="journal-entry" data-tags="question">
             <div class="journal-meta">
               <time datetime="2026-03-02">2026-03-02</time>
@@ -2761,8 +2643,6 @@
             <p>opening a c++20 monte carlo research engine. goal is not a trading desk pricer — goal is measurable discretization + statistical error on path-dependent payoffs, with adaptation inspired by residual estimation. if refinement cannot be scored against an error budget, it does not ship.</p>
             <p class="journal-note">related: adaptive mesh monte carlo engine</p>
           </article>
-
-          
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-02-28">2026-02-28</time>
@@ -2772,8 +2652,6 @@
             <p>nx in {11, 21, 41}. correct fd solver: l2 errors roughly 1.16e-2, 6.04e-3, 1.52e-3 — consistent with first-order spatial accuracy under the tested refinements. faulty solver stays in the mid 1e-2 to high 1e-2 range and does not improve. numbers written to smoke_results.json, not invented for the readme.</p>
             <p class="journal-note">related: veritaslab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-02-20">2026-02-20</time>
@@ -2784,9 +2662,7 @@
             <p>settled on treating anomaly scores as evidence inputs to hypotheses rather than auto-confirmed findings.</p>
             <p class="journal-note">related: ai cybersecurity research laboratory</p>
           </article>
-
-          
-          <article class="journal-entry" data-tags="question">
+<article class="journal-entry" data-tags="question">
             <div class="journal-meta">
               <time datetime="2026-02-14">2026-02-14</time>
               <span class="journal-tag tag-question">question</span>
@@ -2795,7 +2671,6 @@
             <p>opening a julia lab for a small nonlinear macro-financial system (inflation, output gap, credit, policy rate, investment). ode and sde paths, ad-based local spectra, continuation, and synthetic bayesian recovery. not a national forecasting model — a dynamics workbench with explicit non-claims.</p>
             <p class="journal-note">related: macrodynamics</p>
           </article>
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-02-08">2026-02-08</time>
@@ -2805,8 +2680,6 @@
             <p>events carry timestamp and insertion sequence. priority queue orders by (timestamp, sequence). equal-timestamp events process in insertion order. replay of the same seed and config produces the same trade sequence.</p>
             <p class="journal-note">related: exchangelab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="debug">
             <div class="journal-meta">
               <time datetime="2026-01-30">2026-01-30</time>
@@ -2817,8 +2690,6 @@
             <p>threat model already listed operator misconfiguration; this was a concrete instance.</p>
             <p class="journal-note">related: ai cybersecurity research laboratory</p>
           </article>
-
-          
 <article class="journal-entry" data-tags="debug">
             <div class="journal-meta">
               <time datetime="2026-01-22">2026-01-22</time>
@@ -2829,8 +2700,6 @@
             <p>this is the demo the whole project is built around: lower wall-clock is not evidence of correctness.</p>
             <p class="journal-note">related: veritaslab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-01-15">2026-01-15</time>
@@ -2840,8 +2709,6 @@
             <p>verification suite: global mass under zero source, timestep refinement on a smooth forced problem, mesh refinement on a stationary profile. failures block the “research ready” checklist. classical numerical work before any neural layer is allowed to train.</p>
             <p class="journal-note">related: continuum-lob</p>
           </article>
-
-          
 <article class="journal-entry" data-tags="question">
             <div class="journal-meta">
               <time datetime="2026-01-12">2026-01-12</time>
@@ -2852,8 +2719,6 @@
             <p>not a claim of a real-world trading edge. if the sim cannot stay deterministic under a seed, the rest of the work is noise.</p>
             <p class="journal-note">related: exchangelab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2025-12-12">2025-12-12</time>
@@ -2864,8 +2729,6 @@
             <p>not claiming exploitability — only that untrusted data appears to reach a sensitive call in the ast.</p>
             <p class="journal-note">related: ai cybersecurity research laboratory</p>
           </article>
-
-          
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2025-12-05">2025-12-05</time>
@@ -2876,8 +2739,6 @@
             <p>this is the first case where the framework can say something stronger than “the two codes agree.”</p>
             <p class="journal-note">related: veritaslab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2025-11-20">2025-11-20</time>
@@ -2887,8 +2748,6 @@
             <p>gaussian, compact, triangular, and histogram kernels on the same discrete depth snapshot. histogram is closest to the lob ladder; gaussian is smoother for pde flux. documented that kernel choice is a modeling decision with measurable mass leakage at domain edges.</p>
             <p class="journal-note">related: continuum-lob</p>
           </article>
-
-
 <article class="journal-entry" data-tags="question">
             <div class="journal-meta">
               <time datetime="2025-11-16">2025-11-16</time>
@@ -2899,8 +2758,6 @@
             <p>research focus is evidence correlation, abstention, and honest reporting — not a red-team framework.</p>
             <p class="journal-note">related: ai cybersecurity research laboratory</p>
           </article>
-
-          
 <article class="journal-entry" data-tags="question">
             <div class="journal-meta">
               <time datetime="2025-11-02">2025-11-02</time>
@@ -2911,8 +2768,6 @@
             <p>agreement between two codes is weaker evidence than agreement with an oracle. fast-but-wrong is an explicit failure mode this thing should catch. not a formal-verification tool — evidence under stated assumptions.</p>
             <p class="journal-note">related: veritaslab</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2025-10-10">2025-10-10</time>
@@ -2922,8 +2777,6 @@
             <p>price–time priority book with limit, cancel, and market. synthetic streams for unit tests. this layer stays authoritative for matching even after continuum and neural layers exist — same design rule as orderflow continuum.</p>
             <p class="journal-note">related: continuum-lob</p>
           </article>
-
-
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2025-10-05">2025-10-05</time>
@@ -2933,8 +2786,6 @@
             <p>implemented susceptance-based dc power flow with a fixed slack. verified that removing a branch redistributes flows and that overload flags trip on the expected corridors under inflated demand. this is the electrical core before transformer thermals and cascades.</p>
             <p class="journal-note">related: climate infrastructure resilience simulator</p>
           </article>
-
-
 <article class="journal-entry" data-tags="question">
             <div class="journal-meta">
               <time datetime="2025-09-07">2025-09-07</time>
@@ -2944,8 +2795,6 @@
             <p>opening continuum-lob alongside the orderflow continuum line of work. first phase is classical: discrete lob, coarse-graining, finite-volume continuum pde. neural operators (fno/deeponet), physics-informed losses, and execution/sac come only after the discrete and continuum baselines are honest. practical aim is deeper intuition for order-book dynamics and execution while day trading — not a product edge claim.</p>
             <p class="journal-note">related: continuum-lob</p>
           </article>
-
-
 <article class="journal-entry" data-tags="question">
             <div class="journal-meta">
               <time datetime="2025-08-18">2025-08-18</time>
@@ -2956,8 +2805,6 @@
             <p>if the models cannot stay simple enough to explain, the project has failed its teaching/research purpose.</p>
             <p class="journal-note">related: climate infrastructure resilience simulator</p>
           </article>
-
-
 <article class="journal-entry" data-tags="question">
             <div class="journal-meta">
               <time datetime="2025-08-07">2025-08-07</time>
@@ -2967,7 +2814,6 @@
             <p>hybrid lob + continuum research instrument; discrete matching stays authoritative. built to study microstructure in depth while day trading — not a product edge claim. engineering window later corrected to aug 7, 2025 → sep 30, 2026.</p>
             <p class="journal-note">related: orderflow continuum lab</p>
           </article>
-
         </div>
       </div>
     </div>
