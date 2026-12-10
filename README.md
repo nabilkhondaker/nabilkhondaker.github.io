@@ -14,66 +14,125 @@ Hey! I'm **Nabil Khondaker**, a teenage computational engineering student from B
 
 ## Featured Projects
 
+
 <details>
 <summary><b>Go To Project 🚀</b></summary>
 
-- [2R Planar Robot Paddle](#2r-planar-robot-paddle)
-- [FEA Playground 2D](#fea-playground-2d)
-- [KinematicsJS](#kinematicsjs)
-- [CFD Solver](#️#cfd-solver-in-progress)
-- [FEA Generative CTO Engine](#️fea-generative-cto-engine)
+- [AI Grid Twin](#ai-grid-twin)
+- [Continuum LOB](#continuum-lob)
+- [Order Flow Continuum](#order-flow-continuum)
+- [NeuralSDE](#neuralsde)
+- [MacroDynamics](#macrodynamics)
+- [ContinuumX](#continuumx)
+- [Adaptive Mesh Monte Carlo](#adaptive-mesh-monte-carlo)
+- [Computational Mechanics Engine](#computational-mechanics-engine)
+- [ExchangeLab](#exchangelab)
+- [EquationFoundry](#equationfoundry)
+- [VeritasLab](#veritaslab)
+- [ClimateSim](#climatesim)
+- [AI Failure Investigator](#ai-failure-investigator)
+- [Vehicle Dynamics Simulator](#vehicle-dynamics-simulator)
+- [FEA Generative CTO Engine](#fea-generative-cto-engine)
+- [Microgrid Simulator](#microgrid-simulator)
 - [Renewable Energy Simulator](#renewable-energy-simulator)
 - [PID Control Simulator](#pid-control-simulator)
-- [Microgrid Simulator](#microgrid-simulator)
+- [AI Cybersecurity Lab](#ai-cybersecurity-lab)
+- [Neural IK](#neural-ik)
+- [CFD Solver](#cfd-solver)
+- [MechGenPro](#mechgenpro)
+- [FEA Playground 2D](#fea-playground-2d)
+- [RoboSIM](#robosim)
+- [KinematicsJS](#kinematicsjs)
+- [2R Planar Robot Paddle](#2r-planar-robot-paddle)
 
 </details>
 
-### 2R Planar Robot Paddle
-**Physical automated robotic arm using inverse kinematics**<br>
-**📚 Stack:** Python `~90%` | HTML/JS/CSS `~10%`<br>
-Mechatronics 2R planar arm that plays a game similar to air hockey or Pong. Programmed in native Python.<br>  
-[Repo](https://github.com/nabilkhondaker/TabletopPlanarArm) | [Demo](https://nabilkhondaker.github.io/TabletopPlanarArm/)
 
-### FEA Playground 2D
-**Hardware-accelerated 2D Finite Element Analysis Solver**<br>
-**📚 Stack:** Javascript `~65-75%` | HTML/CSS `~25-35%`<br>
-A browser-native computational mechanics suite to model, solve, and visualize 2D elastic truss and frame structures in real time.<br>  
-[Repo](https://github.com/nabilkhondaker/FEAPlayground2D) | [Demo](https://nabilkhondaker.github.io/FEAPlayground2D/)
 
-### KinematicsJS
-**Interactive kinematics & physics engine**<br>
-**📚 Stack:** Javascript `43.2%` | CSS `36.0%` | HTML `20.8%`<br>
-A fun, interactive engine to view kinematic and inverse kinematic data in real time.<br>  
-[Repo](https://github.com/nabilkhondaker/KinematicsJS) | [Demo](https://nabilkhondaker.github.io/KinematicsJS/)
+## Featured Projects
 
-### CFD Solver *[IN PROGRESS]*<br>
-**Lattice Boltzmann Method (LBM) fluid dynamics solver** built for the web. Simulates real-time fluid structure interaction.<br>  
-**📚 Stack:** Javascript `66.3%` | CSS `20.1%` | HTML `11.7%` | GLSL `1.9%`<br>
-[Repo](https://github.com/nabilkhondaker/CFDSolve) | [Demo](https://nabilkhondaker.github.io/CFDSolve/)<br>
+### Computational Engineering & Scientific Computing
 
-### FEA Generative CTO Engine
-**Custom physics engine for topology optimization**<br>
-**📚 Stack:** Python `100%`<br>
-Built a 2D generative design engine from scratch to explore lightweight structural optimization.<br>
-[Repo](https://github.com/nabilkhondaker/FEAGenerative)
+- **[AIGridTwin](https://github.com/nabilkhondaker/AIGridTwin)** — AI infrastructure and electrical-grid digital twin coupling computing demand, power systems, cooling, and thermal constraints.  
+  `C++ 92.3% · Python 7.7%`
 
-### Renewable Energy Simulator
-**Enterprise python renewable energy microgrid simulator**<br> 
-**📚 Stack:** Python `100%`<br>
-Enterprise-grade python sim and interactive web dashboard for renewable energy microgrids using real-world weather data.<br>
-[Repo](https://github.com/nabilkhondaker/RenewableEnergySim)
+- **[ContinuumLOB](https://github.com/nabilkhondaker/ContinuumLOB)** — Continuum limit-order-book research platform combining event-driven simulation, finite-volume PDEs, FNO/DeepONet surrogates, and optimal-execution research.  
+  `C++ 100.0%`
 
-### PID Control Simulator
-**Electrical engineering related interactive sim**<br>
-**📚 Stack:** C++ `~75%` | Python `~25%`<br>
-Interactive PID controller simulator for robotic and motor control systems with real-time response visualization engineered in C++.<br>
-[Repo](https://github.com/nabilkhondaker/PIDControlSim)
+- **[OrderFlowContinuum](https://github.com/nabilkhondaker/OrderFlowContinuum)** — Hybrid limit-order-book and continuum-mechanics framework modeling order flow, liquidity fields, and market microstructure.  
+  `C++ 100.0%`
 
-### Microgrid Simulator
-**Power Electronics & MPPT Microgrid Simulator made in C++**<br>  
-**📚 Stack:** C++ `100%`<br>
-High-fidelity C++ microgrid simulator featuring PV I-V curve modeling, adaptive MPPT control, DC-DC converter dynamics, and energy storage dispatch logic.<br>
-[Repo](https://github.com/nabilkhondaker/MicrogridSim)
+- **[NeuralSDE](https://github.com/nabilkhondaker/NeuralSDE)** — Scientific machine learning framework for stochastic differential equations, learned drift and diffusion, calibration, and regime-dependent dynamics.  
+  `Julia 100.0%`
+
+- **[MacroDynamics](https://github.com/nabilkhondaker/MacroDynamics)** — Nonlinear macro-financial dynamical systems with ODE/SDE simulation, stability analysis, continuation, and parameter recovery.  
+  `Julia 100.0%`
+
+- **[ContinuumX](https://github.com/nabilkhondaker/ContinuumX)** — Coupled fluid–structure interaction simulator using lattice Boltzmann fluid dynamics and structural mechanics.  
+  `Python 71.8% · C++ 28.2%`
+
+- **[AdaptiveMeshMonteCarlo](https://github.com/nabilkhondaker/AdaptiveMeshMonteCarlo)** — Adaptive Monte Carlo engine for path-dependent derivatives, constitutive volatility dynamics, and pathwise Greeks.  
+  `C++ 100.0%`
+
+- **[ComputationalMechEngine](https://github.com/nabilkhondaker/ComputationalMechEngine)** — C++20 finite-element engine implementing linear elasticity, Neo-Hookean hyperelasticity, J2 plasticity, and Newton–Raphson solving.  
+  `C++ 100.0%`
+
+- **[ExchangeLab](https://github.com/nabilkhondaker/ExchangeLab)** — Event-driven synthetic exchange with price-time-priority order matching, markouts, and PnL attribution.  
+  `C++ 97.5% · Python 2.5%`
+
+- **[EquationFoundry](https://github.com/nabilkhondaker/EquationFoundry)** — Data-driven equation discovery using sparse regression, weak-form identification, and held-out trajectory validation.  
+  `Python 100.0%`
+
+- **[VeritasLab](https://github.com/nabilkhondaker/VeritasLab)** — Numerical solver verification framework comparing computational results against independent analytical references.  
+  `Python 92.2% · C++ 5.6% · HTML 2.2%`
+
+- **[ClimateSim](https://github.com/nabilkhondaker/ClimateSim)** — Coupled infrastructure simulation exploring electrical and thermal constraints under changing environmental conditions.  
+  `C++ 100.0%`
+
+- **[AIFailureInvestigator](https://github.com/nabilkhondaker/AIFailureInvestigator)** — Multi-sensor industrial fault-diagnosis pipeline combining anomaly detection, evidence collection, and ranked fault hypotheses.  
+  `Python 100.0%`
+
+- **[VehicleDynamicSim](https://github.com/nabilkhondaker/VehicleDynamicSim)** — Multi-body vehicle dynamics simulator with real-time numerical integration and mechanical-system modeling.  
+  `C++ 93.1% · Python 6.9%`
+
+- **[FEAGenerative](https://github.com/nabilkhondaker/FEAGenerative)** — Real-time 2D topology optimization engine using finite-element analysis and generative structural design.  
+  `Python 100.0%`
+
+- **[MicrogridSim](https://github.com/nabilkhondaker/MicrogridSim)** — C++ microgrid simulator featuring adaptive MPPT, converter dynamics, and energy-storage dispatch.  
+  `C++ 100.0%`
+
+- **[RenewableEnergySim](https://github.com/nabilkhondaker/RenewableEnergySim)** — High-performance renewable-energy microgrid simulator for modeling generation and energy-system behavior.  
+  `Python 97.0% · CSS 3.0%`
+
+- **[PIDControlSim](https://github.com/nabilkhondaker/PIDControlSim)** — Control-systems simulator featuring real-time PID tuning, motor models, and response analysis.  
+  `C++ 94.3% · Python 5.7%`
+
+- **[AICybersecurityLab](https://github.com/nabilkhondaker/AICybersecurityLab)** — AI-assisted security investigation platform combining analysis, anomaly detection, evidence collection, and attack-graph modeling.  
+  `Python 100.0%`
+
+- **[Neural-IK](https://github.com/nabilkhondaker/Neural-IK)** — Inverse-kinematics research lab comparing neural, analytical, and numerical approaches to robotic motion.  
+  `Python 100.0%`
+
+### Interactive Engineering & Simulation
+
+- **[CFDSolve](https://github.com/nabilkhondaker/CFDSolve)** — Browser-based lattice Boltzmann CFD simulator with fluid–structure interaction.  
+  `JavaScript 66.3% · CSS 20.1% · HTML 11.7% · GLSL 1.9%`
+
+- **[MechGenPro](https://github.com/nabilkhondaker/MechGenPro)** — Procedural mechanical-linkage generation and optimization using kinematics and computational geometry.  
+  `Lua 96.3% · GLSL 3.7%`
+
+- **[FEAPlayground2D](https://github.com/nabilkhondaker/FEAPlayground2D)** — Interactive 2D finite-element playground with real-time parameter tuning and mesh refinement.  
+  `JavaScript 60.8% · CSS 25.5% · HTML 13.7%`
+
+- **[RoboSIM](https://github.com/nabilkhondaker/RoboSIM)** — Interactive robotic-arm kinematics and inverse-kinematics simulation.  
+  `JavaScript 58.2% · CSS 27.2% · HTML 14.7%`
+
+- **[KinematicsJS](https://github.com/nabilkhondaker/KinematicsJS)** — Interactive 2D kinematics and physics engine.  
+  `JavaScript 43.2% · CSS 36.0% · HTML 20.8%`
+
+- **[TabletopPlanarArm](https://github.com/nabilkhondaker/TabletopPlanarArm)** — Physical 2R planar robotic arm integrating mechanical hardware, control software, and kinematic modeling.  
+  `Python 60.8% · HTML 18.4% · CSS 16.7% · JavaScript 4.1%`
+
 
 ## Skills & Expertise
 
