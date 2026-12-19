@@ -80,6 +80,28 @@
   "challenges": "fragile optimiser stacks, non-positive diffusion outputs breaking integrators, keeping synthetic-truth experiments honest about what they do not prove, and resisting trading-product framing for a methodology repo."
   },
   {
+    "title": "energy pde <i class=\"devicon-julia-plain\"></i>",
+    "tag": "stochastic pdes for spatial energy systems - december 18, 2026",
+    "description": "julia research framework for spdes on simplified energy domains — diffusion, reaction, advection, and monte carlo ensembles under uncertain supply and demand",
+    "techSpecs": "1-d corridor and 2-d surface grids, finite-difference and finite-volume schemes, reaction-diffusion forms, additive and correlated stochastic forcing, analytical diffusion validation, ensemble diagnostics.",
+    "repo": "https://github.com/nabilkhondaker/EnergyPDE",
+    "link": "",
+    "why": "i wanted a clean way to study spatial energy stress without pretending to own a real transmission model. treating imbalance as a field that diffuses, reacts, and gets hit by noise felt like the right abstraction for learning the numerics.",
+    "learned": "how discretization choice, boundary flux accounting, and correlation length change ensemble spread as much as the reaction form itself. also that an analytical heat-equation oracle is non-negotiable before trusting stochastic layers.",
+    "challenges": "mass conservation under advection on open boundaries, keeping explicit time steps stable under stiff cubic reaction, and resisting the urge to oversell a research field model as a market simulator."
+  },
+  {
+    "title": "differentiable markets <i class=\"devicon-julia-plain\"></i>",
+    "tag": "gradient reliability for financial calibration - december 18, 2026",
+    "description": "julia lab comparing finite-difference and forward-mode gradients on black–scholes, ou, gbm, and heston-style models for calibration and sensitivity",
+    "techSpecs": "analytical bs greeks, forwarddiff and fd backends, cosine/sign agreement metrics, projected gd with box constraints, softplus maps, ten reproducible gradient and calibration experiments.",
+    "repo": "https://github.com/nabilkhondaker/DifferentiableMarkets",
+    "link": "",
+    "why": "automatic differentiation through a model does not automatically mean the gradient is trustworthy for calibration. i wanted a small, honest lab that measures when it is and when it is not.",
+    "learned": "fd step size can flip signs on stiff parameters under path noise; softplus keeps volatility away from the boundary better than hard clips in some runs; matching path mse is not the same as matching a reliable sensitivity.",
+    "challenges": "keeping experiment comparisons apples-to-apples across backends, documenting failure modes instead of only the pretty matches, and staying clear that this is gradient research — not a trading system."
+  },
+  {
     "title": "neural ik lab <i class='fab fa-python'></i>",
     "tag": "neural inverse kinematics research lab built upon ai - september 21, 2026",
     "description": "a research-grade comparison of neural, analytical, and numerical inverse kinematics for a 2R planar manipulator",
