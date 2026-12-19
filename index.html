@@ -1251,6 +1251,42 @@
         <div class="journal-feed" id="journal-feed">
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
+              <time datetime="2026-12-18">2026-12-18</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>energypde — publish v0.1.0</h4>
+            <p>packaged the spde energy-system lab: 1-d corridor and 2-d surface domains, finite-difference and finite-volume discretizations, reaction-diffusion and advection-diffusion forms, additive and spatially correlated forcing, monte carlo ensembles, and analytical diffusion validation. release window may 28, 2026 → dec 18, 2026. research abstraction of spatial energy stress — not an operational market simulator and not a claim of real transmission topology.</p>
+            <p class="journal-note">related: energypde</p>
+          </article>
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
+              <time datetime="2026-12-18">2026-12-18</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>differentiablemarkets — publish v0.1.0</h4>
+            <p>packaged the differentiable calibration lab: black–scholes analytical greeks, ou/gbm/heston path models, finite-difference vs forward-mode gradients, cosine/sign agreement diagnostics, projected gd with box constraints, and ten reproducible experiments. release window mar 10, 2026 → dec 18, 2026. gradient trustworthiness research — not a trading product and not a claim of market edge.</p>
+            <p class="journal-note">related: differentiablemarkets</p>
+          </article>
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
+              <time datetime="2026-12-12">2026-12-12</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>energypde — supply-shock ensemble on 1-d corridor</h4>
+            <p>monte carlo ensemble with spatially correlated generation shock on the corridor domain. mean field recovered toward equilibrium; ensemble spread stayed largest near the forced region and contracted under stronger diffusion. quantiles reported, not single-path anecdotes. non-claim repeated: synthetic field, not a real grid.</p>
+            <p class="journal-note">related: energypde</p>
+          </article>
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
+              <time datetime="2026-12-11">2026-12-11</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>differentiablemarkets — init-sensitivity on moment recovery</h4>
+            <p>same ou moment objective, different random starts inside the box. forward-mode gradients reached the same basin more consistently than a fixed large fd step; too-small fd steps flipped signs on the stiffest parameter. reported as init + step-size interaction, not “ad always wins.”</p>
+            <p class="journal-note">related: differentiablemarkets</p>
+          </article>
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
               <time datetime="2026-12-09">2026-12-09</time>
               <span class="journal-tag tag-experiment">experiment</span>
             </div>
@@ -1287,6 +1323,15 @@
           </article>
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
+              <time datetime="2026-12-03">2026-12-03</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>energypde — reaction form comparison on 2-d surface</h4>
+            <p>same diffusion coefficient and imbalance forcing; swapped linear recovery, logistic, and cubic local reaction. linear recovered smoothly; logistic saturated; cubic produced bistable patches under strong local imbalance. all three stayed mass-stable under the tested boundary conditions. forms are modeling choices, not ranked “best physics.”</p>
+            <p class="journal-note">related: energypde</p>
+          </article>
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
               <time datetime="2026-11-30">2026-11-30</time>
               <span class="journal-tag tag-experiment">experiment</span>
             </div>
@@ -1302,6 +1347,15 @@
             <h4>macrodynamics — recovery window sweep</h4>
             <p>bayesian recovery on synthetic paths with window lengths from short to multi-cycle. short windows left policy-rate and credit–output posteriors wide; longer windows concentrated when noise was moderate. prior still dominated on the shortest runs — reported as identifiability diagnostic, not a failure of the sampler.</p>
             <p class="journal-note">related: macrodynamics</p>
+          </article>
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
+              <time datetime="2026-11-25">2026-11-25</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>differentiablemarkets — heston path gradient vs fd</h4>
+            <p>euler-discretized heston path objective differentiated with forwarddiff and central fd. cosine similarity stayed high on smooth parameter regions and dropped when the path noise made the fd step sit inside the stochastic jitter. documented the failure mode instead of hiding it behind a single “matched” number.</p>
+            <p class="journal-note">related: differentiablemarkets</p>
           </article>
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
@@ -1321,6 +1375,15 @@
             <p>classical ou and gbm integrators under stablediff eq compared to a trained neural drift + constant/diagonal diffusion on the same synthetic seeds. path mse can look similar while conditional variance recovery diverges — exactly the failure mode the project is built to surface. report keeps both metrics side by side.</p>
             <p class="journal-note">related: neuralsde</p>
           </article>
+<article class="journal-entry" data-tags="debug">
+            <div class="journal-meta">
+              <time datetime="2026-11-16">2026-11-16</time>
+              <span class="journal-tag tag-debug">debug</span>
+            </div>
+            <h4>energypde — mass leak at open boundary under advection</h4>
+            <p>advection-diffusion with outflow boundary was losing mass faster than the expected flux accounting. flux form on the finite-volume face was missing the advective contribution on one edge stencil. fixed the discrete divergence; global mass balance returned to machine tolerance on the deterministic case. stochastic runs still report ensemble mass stats separately.</p>
+            <p class="journal-note">related: energypde</p>
+          </article>
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
               <time datetime="2026-11-12">2026-11-12</time>
@@ -1329,6 +1392,15 @@
             <h4>macrodynamics — continuation on credit–output coupling</h4>
             <p>traced equilibria while varying the credit–output feedback strength. local spectrum stayed stable on a segment then crossed; fold tagged as bifurcation diagnostic under project tolerances. nonlinear trajectories near the crossing left the linear neighborhood quickly — spectrum alone was not enough of a story.</p>
             <p class="journal-note">related: macrodynamics</p>
+          </article>
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
+              <time datetime="2026-11-08">2026-11-08</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>differentiablemarkets — softplus map vs hard clip on σ</h4>
+            <p>calibrating a positive volatility parameter with projected gd (hard clip) versus softplus reparameterization. softplus kept the optimizer in the interior and avoided zero-gradient stalls at the boundary; hard clip was simpler to interpret in reports. both documented; neither claimed universally superior.</p>
+            <p class="journal-note">related: differentiablemarkets</p>
           </article>
 <article class="journal-entry" data-tags="debug">
             <div class="journal-meta">
@@ -1350,12 +1422,30 @@
           </article>
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
+              <time datetime="2026-10-30">2026-10-30</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>energypde — analytical diffusion oracle convergence</h4>
+            <p>1-d heat equation with sinusoidal initial data and known exact solution. spatial and temporal refinement drove l2 error down consistently with the expected orders for the chosen schemes. this is the numerical backbone before any reaction or stochastic layer is trusted.</p>
+            <p class="journal-note">related: energypde</p>
+          </article>
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
               <time datetime="2026-10-28">2026-10-28</time>
               <span class="journal-tag tag-experiment">experiment</span>
             </div>
             <h4>macrodynamics — ensemble credit shock</h4>
             <p>ensemble sde paths under a credit impulse. fan chart on output gap and inflation widened for several periods then contracted. single-path anecdotes discarded; quantiles are the experiment output. non-claim repeated: synthetic model, not a forecast.</p>
             <p class="journal-note">related: macrodynamics</p>
+          </article>
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
+              <time datetime="2026-10-24">2026-10-24</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>differentiablemarkets — bs vega: ad vs analytic</h4>
+            <p>forward-mode gradient of black–scholes call w.r.t. σ matched analytical vega within tight absolute and relative tolerances. fd required careful step selection to stay in the same ballpark. experiment 01 locks this as a regression baseline for the gradient api.</p>
+            <p class="journal-note">related: differentiablemarkets</p>
           </article>
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
@@ -1413,6 +1503,15 @@
           </article>
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
+              <time datetime="2026-10-15">2026-10-15</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>energypde — pde–ode coupling smoke</h4>
+            <p>global scalar z(t) coupled to the spatial field through a linear exchange term. deterministic run: field and z co-evolved without blow-up under moderate β. diagnostics log both field norms and z trajectory. coupling is a research hook for region-level state, not a full market-clearing model.</p>
+            <p class="journal-note">related: energypde</p>
+          </article>
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
               <time datetime="2026-10-14">2026-10-14</time>
               <span class="journal-tag tag-experiment">experiment</span>
             </div>
@@ -1428,6 +1527,15 @@
             <h4>continuumx — tip displacement vs resolution</h4>
             <p>swept fluid grid resolution and structural node count on the channel-cantilever case. tip amplitude moved under coarsest grids and settled as both were refined. not claiming grid-independent physics beyond the tested range — just that the coupled loop responds in the expected direction.</p>
             <p class="journal-note">related: continuumx</p>
+          </article>
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
+              <time datetime="2026-10-09">2026-10-09</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>differentiablemarkets — fd step-size sweep on price fit</h4>
+            <p>price-fitting objective on a smooth parametric model. absolute/relative gradient error and cosine similarity vs forward-mode reference across a log-spaced fd step grid. too large → truncation; too small → cancellation. the “good” window is experiment output, not a universal constant.</p>
+            <p class="journal-note">related: differentiablemarkets</p>
           </article>
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
@@ -1620,6 +1728,15 @@
             <p>release window on the readme is nov 16, 2025 → sep 22, 2026 with the intentional gap noted. no fabricated detection rates in the research readme — metrics only from executed experiment configs.</p>
             <p class="journal-note">related: ai cybersecurity research laboratory</p>
           </article>
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
+              <time datetime="2026-09-22">2026-09-22</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>energypde — finite-volume vs finite-difference on smooth forced problem</h4>
+            <p>same grid resolution, smooth manufactured solution. both schemes converged; fv conserved discrete mass more cleanly under non-uniform effective flux. fd was simpler to implement for pure diffusion. choice is kept configurable per experiment.</p>
+            <p class="journal-note">related: energypde</p>
+          </article>
 <article class="journal-entry" data-tags="debug">
             <div class="journal-meta">
               <time datetime="2026-09-21">2026-09-21</time>
@@ -1713,6 +1830,15 @@
             <h4>neuralsde — diffusion recovery stress test</h4>
             <p>trained with path mse alone on a state-dependent diffusion process: trajectories looked plausible, learned diffusion profile did not. added explicit moment / variance terms to the objective and re-ran. recovery improved on the synthetic truth diffusion scale; still not exact likelihood, and the readme says so.</p>
             <p class="journal-note">related: neuralsde</p>
+          </article>
+<article class="journal-entry" data-tags="debug">
+            <div class="journal-meta">
+              <time datetime="2026-09-14">2026-09-14</time>
+              <span class="journal-tag tag-debug">debug</span>
+            </div>
+            <h4>differentiablemarkets — sign flip on stiff parameter under noisy path loss</h4>
+            <p>central fd on a path-dependent objective occasionally disagreed in sign with forward-mode on one stiff coordinate when path noise dominated the step. increased ensemble size in the objective and narrowed the fd step; agreement recovered on the median seed set. logged as a reliability case, not a silent pass.</p>
+            <p class="journal-note">related: differentiablemarkets</p>
           </article>
 <article class="journal-entry" data-tags="broke">
             <div class="journal-meta">
@@ -1908,6 +2034,15 @@
             <p>integrated the deterministic drift from a quiet initial condition. states stayed bounded on the baseline parameter set. shared drift function locked so sde experiments cannot silently diverge from the ode definition.</p>
             <p class="journal-note">related: macrodynamics</p>
           </article>
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
+              <time datetime="2026-08-30">2026-08-30</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>energypde — spatially correlated forcing prototype</h4>
+            <p>gaussian field forcing with exponential spatial correlation on the 1-d corridor. correlation length relative to domain size changed the ensemble variance structure without breaking the deterministic diffusion limit as noise intensity → 0. seeds fixed for reproducibility.</p>
+            <p class="journal-note">related: energypde</p>
+          </article>
 <article class="journal-entry" data-tags="question">
             <div class="journal-meta">
               <time datetime="2026-08-29">2026-08-29</time>
@@ -2015,6 +2150,15 @@
           </article>
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
+              <time datetime="2026-08-16">2026-08-16</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>differentiablemarkets — projected gd with box constraints</h4>
+            <p>calibration loop projects parameters onto admissible box after each step. unconstrained steps that would leave the domain are clipped and counted. reports show active-set frequency so constraint pressure is visible, not only final loss.</p>
+            <p class="journal-note">related: differentiablemarkets</p>
+          </article>
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
               <time datetime="2026-08-14">2026-08-14</time>
               <span class="journal-tag tag-experiment">experiment</span>
             </div>
@@ -2115,6 +2259,15 @@
             <h4>inverse kinematics singularity near workspace boundary</h4>
             <p>the analytical 2R ik solution flips the elbow configuration when the target approaches the outer reach circle. numerical solver was oscillating between the two configurations because the jacobian determinant passed through zero. added a soft barrier on the configuration variable and a small hysteresis term; still need a proper damped least-squares fallback.</p>
             <p>det(J) dropped below 1e-4 inside a 3 mm band of the reachable limit. the hysteresis keeps the last valid elbow choice until the target moves back more than 5 mm inside the workspace. damped least-squares with λ = 0.02 still produces a continuous joint trajectory across that band; the residual cartesian error stays under 0.4 mm in the current test set.</p>
+          </article>
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
+              <time datetime="2026-07-28">2026-07-28</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>energypde — 2-d surface grid + dirichlet boundaries</h4>
+            <p>rectangular domain, uniform cell-centered grid, homogeneous dirichlet. pure diffusion smoke test before reaction terms. memory and wall-clock scale recorded for a few resolutions so later ensemble runs have a cost baseline.</p>
+            <p class="journal-note">related: energypde</p>
           </article>
 <article class="journal-entry" data-tags="debug">
             <div class="journal-meta">
@@ -2223,6 +2376,15 @@
           </article>
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
+              <time datetime="2026-07-12">2026-07-12</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>differentiablemarkets — ou adjoint reference vs forward-mode</h4>
+            <p>terminal cost on the ou ode: adjoint-style reference sensitivity compared to forwarddiff through the discretized trajectory. agreement within tolerance on the smooth linear case. this is the cheap analytical-ish check before trusting pathwise ad on noisier models.</p>
+            <p class="journal-note">related: differentiablemarkets</p>
+          </article>
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
               <time datetime="2026-07-09">2026-07-09</time>
               <span class="journal-tag tag-experiment">experiment</span>
             </div>
@@ -2319,6 +2481,15 @@
           </article>
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
+              <time datetime="2026-06-20">2026-06-20</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>energypde — explicit euler vs rk4 on stiff reaction</h4>
+            <p>cubic local reaction with larger rate constant. explicit euler needed smaller dt for stability; rk4 held accuracy farther out. stability region documented for the experiment configs — not a claim that rk4 is always required.</p>
+            <p class="journal-note">related: energypde</p>
+          </article>
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
               <time datetime="2026-06-18">2026-06-18</time>
               <span class="journal-tag tag-experiment">experiment</span>
             </div>
@@ -2390,6 +2561,15 @@
             <p>added a simple length-scale control via the density filter radius and a morphological closing operation. the resulting designs look more printable, but compliance increased ~8 % compared with the unconstrained run at the same volume fraction. acceptable trade-off for the current hardware constraints.</p>
             <p>closing radius was set to 1.2× the intended minimum member width. on the cantilever benchmark the thin secondary struts disappeared and the primary members thickened by roughly one filter radius. the compliance penalty is consistent with the loss of those secondary paths; for the physical prints the thicker members are worth the stiffness cost.</p>
           </article>
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
+              <time datetime="2026-06-05">2026-06-05</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>differentiablemarkets — unified compute_gradient api</h4>
+            <p>single entry point for finite-difference and forward-mode backends with shared error metrics (abs, rel, cosine, sign agreement). experiments 01–10 call this api so method comparison stays apples-to-apples.</p>
+            <p class="journal-note">related: differentiablemarkets</p>
+          </article>
 <article class="journal-entry" data-tags="debug">
             <div class="journal-meta">
               <time datetime="2026-06-02">2026-06-02</time>
@@ -2418,6 +2598,15 @@
             <h4>neuralsde — synthetic process generators</h4>
             <p>ornstein–uhlenbeck, geometric brownian motion, and a state-dependent diffusion toy under stablediff eq / sciml. stablerngs for seeds. generate_data.jl writes trajectories and parameter sidecars so train and eval load the same truth.</p>
             <p class="journal-note">related: neuralsde</p>
+          </article>
+<article class="journal-entry" data-tags="question">
+            <div class="journal-meta">
+              <time datetime="2026-05-28">2026-05-28</time>
+              <span class="journal-tag tag-question">question</span>
+            </div>
+            <h4>energypde — start: spdes for spatial energy stress</h4>
+            <p>opening a julia framework for stochastic pdes on simplified energy domains. 1-d corridor and 2-d surface, diffusion as spatial equalization, reaction as local imbalance, optional advection as directed coupling, and monte carlo ensembles under uncertain supply/demand. not an operational electricity market model and not a real transmission topology.</p>
+            <p class="journal-note">related: energypde</p>
           </article>
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
@@ -2504,6 +2693,15 @@
           </article>
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
+              <time datetime="2026-05-02">2026-05-02</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>differentiablemarkets — gbm path smoke + moment checks</h4>
+            <p>synthetic gbm paths under fixed seeds; terminal moments compared to closed form. baseline for later pathwise calibration objectives. discretization bias noted when dt is coarse.</p>
+            <p class="journal-note">related: differentiablemarkets</p>
+          </article>
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
               <time datetime="2026-04-28">2026-04-28</time>
               <span class="journal-tag tag-experiment">experiment</span>
             </div>
@@ -2548,6 +2746,15 @@
             <p>ran the full pipeline on the deliberately vulnerable flask fixture: policy allow → discovery → static taint hits on request → sink → optional dynamic observations → anomaly baseline → hypotheses. single static hit alone stayed below confirmation threshold; combined with a matching dynamic observation it crossed the configured evidence count.</p>
             <p>this is the behavior we want: correlation, not first-alert-wins.</p>
             <p class="journal-note">related: ai cybersecurity research laboratory</p>
+          </article>
+<article class="journal-entry" data-tags="experiment">
+            <div class="journal-meta">
+              <time datetime="2026-04-12">2026-04-12</time>
+              <span class="journal-tag tag-experiment">experiment</span>
+            </div>
+            <h4>differentiablemarkets — black–scholes module + analytical greeks</h4>
+            <p>call/put prices and delta/vega/theta/rho wired with shared parameter struct. unit tests lock known numerical values. this is the analytical reference the rest of the gradient work is judged against.</p>
+            <p class="journal-note">related: differentiablemarkets</p>
           </article>
 <article class="journal-entry" data-tags="experiment">
             <div class="journal-meta">
@@ -2623,6 +2830,15 @@
             <p>the fragment shader that color-maps the density field was using mediump floats. on mobile the isosurface looked stepped and the optimizer appeared to stall. forced highp and the visual stabilized; the underlying floating-point densities were fine the whole time.</p>
             <p>mediump on the tested mali gpu effectively gave about 10 bits of mantissa. density values that differed by less than ~0.002 collapsed to the same color band, which made the continuation on β look frozen even though the cpu-side densities were still changing. highp restored smooth gradients; the performance hit was negligible for a full-screen quad.</p>
             <p class="journal-note">related: fea playground 2D</p>
+          </article>
+<article class="journal-entry" data-tags="question">
+            <div class="journal-meta">
+              <time datetime="2026-03-10">2026-03-10</time>
+              <span class="journal-tag tag-question">question</span>
+            </div>
+            <h4>differentiablemarkets — start: when are differentiated gradients trustworthy?</h4>
+            <p>opening a julia lab on differentiable numerical methods for financial-model calibration. finite differences, forward-mode ad, analytical greeks, and adjoint-style references on the same objectives. the research question is reliability of gradients for calibration — not a trading system and not an edge claim.</p>
+            <p class="journal-note">related: differentiablemarkets</p>
           </article>
 <article class="journal-entry" data-tags="question">
             <div class="journal-meta">
