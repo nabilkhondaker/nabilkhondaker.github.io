@@ -12,9 +12,9 @@ function loadProjects(attempt) {
             const allProjectsContainer = document.getElementById("all-projects-grid");
 
             const featuredTitles = [
-                "fea playground 2D <i class='fab fa-html5'></i> <i class='fab fa-css3-alt'></i> <i class='fab fa-js'></i>",
-                "fea generative cto engine <i class=\"fab fa-python\"></i>",
-                "2R planar robot paddle <i class=\"fab fa-python\"></i>"
+                "computational mechanics engine <i class='devicon-cplusplus-plain'></i>",
+                "adaptive monte carlo engine <i class='devicon-cplusplus-plain'></i>",
+                "continuumx <i class='fab fa-python'></i> <i class='devicon-cplusplus-plain'></i>"
             ];
 
             const createCard = (p) => {
