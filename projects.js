@@ -12,7 +12,7 @@ function loadProjects(attempt) {
             const allProjectsContainer = document.getElementById("all-projects-grid");
 
             const featuredTitles = [
-                "computational mechanics engine <i class='devicon-cplusplus-plain'></i>",
+                "computational mech engine <i class='devicon-cplusplus-plain'></i>",
                 "adaptive monte carlo engine <i class='devicon-cplusplus-plain'></i>",
                 "continuumx <i class='fab fa-python'></i> <i class='devicon-cplusplus-plain'></i>"
             ];
