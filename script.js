@@ -24,15 +24,7 @@ class Portfolio {
     }
 
     setupLoading() {
-        const removeLoader = () => {
-            const loading = document.getElementById('loading');
-            if (loading) {
-                setTimeout(() => {
-                    loading.classList.add('hidden');
-                    setTimeout(() => loading.remove(), 500);
-                }, 1000);
-            }
-        };
+        const removeLoader = () => {};
 
         if (document.readyState === 'complete') {
             removeLoader();
@@ -126,11 +118,42 @@ class Portfolio {
         const themePanel = document.getElementById('theme-panel');
         const themeCloseBtn = document.getElementById('theme-panel-close');
         const colorPicker = document.getElementById('color-picker');
-        const colorPreview = document.querySelector('.color-preview-circle');
+        const secondaryPicker = document.getElementById('color-picker-secondary');
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
         const presetButtons = document.querySelectorAll('.preset-btn');
         const root = document.documentElement;
 
         const themes = {
+            ocean: {
+                accent: '#005b8f',
+                secondary: '#4cc9ff',
+                bg: '#00070d'
+            },
+            ember: {
+                accent: '#a82c00',
+                secondary: '#ff8a3d',
+                bg: '#0b0400'
+            },
+            mint: {
+                accent: '#006b55',
+                secondary: '#5cf2c7',
+                bg: '#000806'
+            },
+            plasma: {
+                accent: '#7a0a78',
+                secondary: '#ff7ae0',
+                bg: '#0a000a'
+            },
+            steel: {
+                accent: '#3d5470',
+                secondary: '#a9c4e8',
+                bg: '#07090c'
+            },
+            viridis: {
+                accent: '#3b2a77',
+                secondary: '#b5de2b',
+                bg: '#05040c'
+            },
             gold: {
                 accent: '#913700',
                 secondary: '#ffe600',
@@ -173,11 +196,17 @@ class Portfolio {
             root.style.setProperty('--accent-blue', secondaryColor);
             root.style.setProperty('--bg-primary', backgroundColor);
 
-            if (colorPreview) colorPreview.style.background = accentColor;
-
-            if (colorPicker && !skipInputUpdate) {
-                colorPicker.value = accentColor;
+            if (!skipInputUpdate) {
+                if (colorPicker) colorPicker.value = accentColor;
+                if (secondaryPicker) secondaryPicker.value = secondaryColor;
             }
+            if (themeMeta) themeMeta.content = backgroundColor;
+            // the panel repaints itself from this (see app.js)
+            document.dispatchEvent(new CustomEvent('themechange', {
+                detail: {
+                    external: !skipInputUpdate
+                }
+            }));
 
             const cleanHex = accentColor.replace('#', '');
             const r = parseInt(cleanHex.substring(0, 2), 16);
@@ -247,25 +276,25 @@ class Portfolio {
             });
         });
 
-        if (colorPicker) {
+        if (colorPicker && secondaryPicker) {
             let rafTimeout;
-            colorPicker.addEventListener('input', (e) => {
+            const applyCustom = () => {
                 presetButtons.forEach(b => b.classList.remove('active'));
-
-                const customAccent = e.target.value;
-                const customSecondary = '#ffffff';
 
                 if (rafTimeout) cancelAnimationFrame(rafTimeout);
 
                 rafTimeout = requestAnimationFrame(() => {
-                    applyThemeStyles(customAccent, customSecondary, '#0a0a0b', true);
-                    localStorage.setItem('site-theme-custom', JSON.stringify({
-                        accent: customAccent,
-                        secondary: customSecondary,
+                    const config = {
+                        accent: colorPicker.value,
+                        secondary: secondaryPicker.value,
                         bg: '#0a0a0b'
-                    }));
+                    };
+                    applyThemeStyles(config.accent, config.secondary, config.bg, true);
+                    localStorage.setItem('site-theme-custom', JSON.stringify(config));
                 });
-            });
+            };
+            colorPicker.addEventListener('input', applyCustom);
+            secondaryPicker.addEventListener('input', applyCustom);
         }
 
         const savedCustomConfig = localStorage.getItem('site-theme-custom');
@@ -275,7 +304,8 @@ class Portfolio {
                 applyThemeStyles(parsed.accent, parsed.secondary, parsed.bg, false);
 
                 presetButtons.forEach(b => {
-                    if (themes[b.dataset.theme]?.accent === parsed.accent) {
+                    const preset = themes[b.dataset.theme];
+                    if (preset?.accent === parsed.accent && preset?.secondary === parsed.secondary) {
                         b.classList.add('active');
                     } else {
                         b.classList.remove('active');
@@ -284,6 +314,9 @@ class Portfolio {
             } catch (e) {
                 console.error("Theme configuration mapping issue on startup:", e);
             }
+        } else {
+            // first visit: start on noir without saving it as the visitor's choice
+            applyThemeStyles(themes.noir.accent, themes.noir.secondary, themes.noir.bg, false);
         }
     }
 
@@ -684,8 +717,12 @@ class Portfolio {
                     }
                 };
 
-                video.addEventListener('loadeddata', forceThumbnail, { once: true });
-                video.addEventListener('loadedmetadata', forceThumbnail, { once: true });
+                video.addEventListener('loadeddata', forceThumbnail, {
+                    once: true
+                });
+                video.addEventListener('loadedmetadata', forceThumbnail, {
+                    once: true
+                });
 
                 if (video.readyState >= 2) {
                     forceThumbnail();
@@ -888,7 +925,8 @@ class Portfolio {
                 if (backdrop) backdrop.classList.remove('visible');
             }
             try {
-                localStorage.setItem(SIDEBAR_KEY, open ? '1' : '0');
+                // only desktop remembers the sidebar; on phones it is a drawer
+                if (!window.matchMedia('(max-width: 768px)').matches) localStorage.setItem(SIDEBAR_KEY, open ? '1' : '0');
             } catch (_) {}
         };
 
@@ -897,7 +935,7 @@ class Portfolio {
 
         // Restore persisted open state
         try {
-            if (localStorage.getItem(SIDEBAR_KEY) === '1') {
+            if (localStorage.getItem(SIDEBAR_KEY) !== '0' && !window.matchMedia('(max-width: 768px)').matches) {
                 setSidebarOpen(true);
             }
         } catch (_) {}
@@ -943,15 +981,14 @@ class Portfolio {
                 p.classList.remove('jelly-in');
                 if (animated) {
                     p.classList.add('jelly-out');
-                    const finish = () => {
+                    const finish = (e) => {
+                        if ((e && e.target !== p) || !p.classList.contains('jelly-out')) return;
                         p.classList.remove('active', 'jelly-out');
                         p.removeEventListener('animationend', finish);
                     };
                     p.addEventListener('animationend', finish);
                     // safety if animationend never fires
-                    setTimeout(() => {
-                        p.classList.remove('active', 'jelly-out');
-                    }, 450);
+                    setTimeout(finish, 450);
                 } else {
                     p.classList.remove('active', 'jelly-out');
                 }
@@ -994,13 +1031,12 @@ class Portfolio {
             page.scrollTo(0, 0);
 
             // Remove previous pages after the new one is painted on top
-            requestAnimationFrame(() => {
-                previous.forEach(p => {
-                    p.classList.remove('active', 'jelly-in', 'jelly-out');
-                });
+            previous.forEach(p => {
+                p.classList.remove('active', 'jelly-in', 'jelly-out');
             });
 
-            const onEnd = () => {
+            const onEnd = (e) => {
+                if (e.target !== page) return; // ignore animations bubbling up from content
                 page.classList.remove('jelly-in');
                 page.removeEventListener('animationend', onEnd);
             };
@@ -1025,7 +1061,10 @@ class Portfolio {
                 e.stopPropagation();
                 closeAllRightPages(true);
                 // Soft scroll to top of main surface
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
             });
         }
 
@@ -1078,7 +1117,8 @@ class Portfolio {
         }
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
+            // Esc used to close search or a dialog must not also close the sidebar
+            if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('dialog[open]')) {
                 const activeRight = document.querySelector('.page-overlay-right.active');
                 if (activeRight) {
                     closeAllRightPages(true);
@@ -1142,12 +1182,16 @@ class Portfolio {
                 startX = e.touches[0].clientX;
                 deltaX = 0;
                 isDragging = true;
-            }, { passive: true });
+            }, {
+                passive: true
+            });
 
             galleryEl.addEventListener('touchmove', (e) => {
                 if (!isDragging) return;
                 deltaX = e.touches[0].clientX - startX;
-            }, { passive: true });
+            }, {
+                passive: true
+            });
 
             galleryEl.addEventListener('touchend', () => {
                 if (!isDragging) return;
@@ -1156,7 +1200,9 @@ class Portfolio {
                     if (deltaX < 0) goTo(current + 1);
                     else goTo(current - 1);
                 }
-            }, { passive: true });
+            }, {
+                passive: true
+            });
         }
 
         // set initial caption
@@ -1331,148 +1377,144 @@ class Portfolio {
         ].filter(Boolean);
 
         const obs = new MutationObserver(syncOverlayState);
-        overlays.forEach(el => obs.observe(el, { attributes: true, attributeFilter: ['class', 'style'] }));
-        document.addEventListener('click', () => setTimeout(syncOverlayState, 80), { passive: true });
+        overlays.forEach(el => obs.observe(el, {
+            attributes: true,
+            attributeFilter: ['class', 'style']
+        }));
+        document.addEventListener('click', () => setTimeout(syncOverlayState, 80), {
+            passive: true
+        });
 
-// ----- conversation data -----
-const stages = [
-    {
-        label: 'the basics',
-        options: [
-            {
-                q: 'why did you choose computational engineering?',
-                a: 'i like the mix of real physics, numerics, and code that actually has to stay honest with the physical world. pure software felt a little too detached, pure mechanical work sometimes treated the solvers as black boxes. computational engineering / quantitative scientific computing lets me keep one foot in continuum mechanics and one foot in writing the solvers, filters, and sciml-style models myself.'
+        // ----- conversation data -----
+        const stages = [{
+                label: 'the basics',
+                options: [{
+                        q: 'why did you choose computational engineering?',
+                        a: 'i like the mix of real physics, numerics, and code that actually has to stay honest with the physical world. pure software felt a little too detached, pure mechanical work sometimes treated the solvers as black boxes. computational engineering / quantitative scientific computing lets me keep one foot in continuum mechanics and one foot in writing the solvers, filters, and sciml-style models myself.'
+                    },
+                    {
+                        q: 'what originally got you interested in engineering?',
+                        a: 'taking stuff apart as a kid and wanting to know why it worked. later it was watching how software could drive physical systems — robots, simulations, control loops. once i saw that you could close the loop from math → code → hardware (or even stay purely computational and still stay faithful to the physics), i was hooked.'
+                    },
+                    {
+                        q: 'why computational mechanics / sciml instead of pure computer science?',
+                        a: 'i still write a lot of code, but pure cs felt a little too detached from the physics for me. computational mechanics and quantitative scientific computing let me keep the numerics, the continuum models, and the machine-learning layer in the same problem. i get to assemble stiffness matrices, build topology pipelines, and experiment with physics-informed methods — then still print the part or tune the motor if i want. that combination is what keeps me going.'
+                    }
+                ]
             },
             {
-                q: 'what originally got you interested in engineering?',
-                a: 'taking stuff apart as a kid and wanting to know why it worked. later it was watching how software could drive physical systems — robots, simulations, control loops. once i saw that you could close the loop from math → code → hardware (or even stay purely computational and still stay faithful to the physics), i was hooked.'
+                label: 'how it started',
+                options: [{
+                        q: 'when did you start programming?',
+                        a: 'seriously around early high school. started with simple scripts and web stuff, then moved into python for numerics and c++ when i needed speed for the dynamics and fea tools. the programming side grew naturally out of wanting better tools for the engineering and scientific computing problems i was already interested in.'
+                    },
+                    {
+                        q: 'when did you start working with cad?',
+                        a: 'mid high school, once i needed real geometry for the robot links and fixtures. parametric cad became the bridge between the kinematics numbers and the parts i could actually print or machine. now it is just part of the normal loop — model, analyze, revise — whether the end goal is a physical prototype or a pure simulation study.'
+                    },
+                    {
+                        q: 'when did you start building physical projects?',
+                        a: 'the 2r planar robot paddle was the first real mechatronics build that closed the full loop: camera → kinematics → pid → motors. before that it was smaller electronics and prints, but that project is when software, numerics, and hardware stopped being separate hobbies.'
+                    }
+                ]
             },
             {
-                q: 'why computational mechanics / sciml instead of pure computer science?',
-                a: 'i still write a lot of code, but pure cs felt a little too detached from the physics for me. computational mechanics and quantitative scientific computing let me keep the numerics, the continuum models, and the machine-learning layer in the same problem. i get to assemble stiffness matrices, build topology pipelines, and experiment with physics-informed methods — then still print the part or tune the motor if i want. that combination is what keeps me going.'
+                label: 'how you work',
+                options: [{
+                        q: 'what made you start writing your own engineering software?',
+                        a: 'commercial tools are great until you want to change the algorithm or just understand what is happening under the hood. for topology optimization, the browser fea playground, and the generative cto engine i wanted the math to be mine — so i could swap filters, change the objective, experiment with physics-informed layers, or run it in a browser without a license. building the solvers forced me to actually learn the methods instead of treating them as black boxes.'
+                    },
+                    {
+                        q: 'why are you so interested in computational mechanics and sciml?',
+                        a: 'because most of the interesting problems sit at the intersection of continuum mechanics, numerics, scientific computing, and machine learning. once you can assemble a stiffness matrix, filter a density field, integrate a multibody system, or train a physics-informed model yourself, the commercial packages stop feeling magical and start feeling like tools you can improve. that is the part i enjoy most.'
+                    },
+                    {
+                        q: 'why do you combine software, numerics, and mechanical systems?',
+                        a: 'a lot of modern engineering work is already computational — fea, optimization, controls, digital twins, sciml. if you only know the theory or only know the code, you miss half the design loop. writing the tools lets me test ideas faster, inject learning-based components where they make sense, and understand the assumptions that commercial software quietly makes.'
+                    }
+                ]
+            },
+            {
+                label: 'what you care about',
+                options: [{
+                        q: 'what area of engineering interests you the most?',
+                        a: 'computational mechanics, quantitative scientific computing, and sciml right now — topology optimization, custom fea / cfd pipelines, physics-informed methods, and the robotics / kinematics side that turns those designs into things that move. i also keep coming back to dynamics simulations and digital twins because they force you to be honest about energy, contact, and model fidelity.'
+                    },
+                    {
+                        q: 'what area are you currently trying to learn more about?',
+                        a: 'deeper numerical methods for large sparse systems, better manufacturing constraints inside topology optimization, more robust contact / impact formulations, and physics-informed / scientific machine learning techniques for system identification, surrogate modeling, and design. also starting to look harder at cyber-physical security for industrial control systems and quantitative modeling of markets — still early, but both sit at cool intersections.'
+                    },
+                    {
+                        q: 'do you consider yourself more of a computational engineer, software developer, or mechatronics engineer?',
+                        a: 'computational engineer with a strong mechatronics streak is probably the honest label. the projects that feel most like “me” are the ones that need continuum models, numerics or sciml methods, and sometimes a physical plant at the same time. pure software and pure structures work are both in service of that middle ground.'
+                    }
+                ]
+            },
+            {
+                label: 'where you are headed',
+                options: [{
+                        q: 'what field do you want to specialize in?',
+                        a: 'computational mechanics, quantitative scientific computing, and design automation / sciml — topology optimization, custom simulation pipelines, physics-informed modeling, and the robotics / control layer that turns optimized structures into working systems. i want the software, the numerics, and the hardware (when it exists) to stay tightly coupled.'
+                    },
+                    {
+                        q: 'do you want to pursue research or industry?',
+                        a: 'both, ideally. research for the deep methods, open questions, and sciml techniques; industry for the constraint of real hardware, schedules, and manufacturing. the best work i have done so far has always had a foot in each.'
+                    },
+                    {
+                        q: 'do you want to eventually work on your own projects/company?',
+                        a: 'yes. long term i want the freedom to pick the problems and ship tools or products that actually get used. a company is one path; strong independent projects and open scientific computing tools are another. either way the goal is the same — keep building things that close the loop between simulation, learning, and the physical world.'
+                    }
+                ]
+            },
+            {
+                label: 'school & learning',
+                options: [{
+                        q: 'why did you take such a heavy stem course load?',
+                        a: 'because the independent projects were already asking for the math, physics, and numerical methods. ap physics, calc, dual enrollment, and the engineering associate work were not just resume padding — they were the language i needed to make the fea, controls, dynamics, and early sciml-style code trustworthy.'
+                    },
+                    {
+                        q: 'which class influenced your interests the most?',
+                        a: 'ap physics and the college-level statics / dynamics style courses, plus the numerical linear algebra and programming work that grew out of them. once forces, energy, free-body diagrams, and discrete solvers stopped being homework and started being the language of the robot arm, the topology runs, and the custom assemblers, everything clicked into place.'
+                    },
+                    {
+                        q: 'how did ap physics affect the way you approach computational work?',
+                        a: 'it trained me to start from conservation laws and free-body diagrams instead of jumping straight to software or a black-box model. even when i am writing a solver or a physics-informed network, i still ask “where does the energy go?” and “what are the boundary conditions really doing?” that habit came from physics.'
+                    }
+                ]
+            },
+            {
+                label: 'projects & self-teaching',
+                options: [{
+                        q: 'how do you balance coursework with independent engineering projects?',
+                        a: 'the projects usually become the reason the coursework matters. when a class covers something i need for the robot, the optimizer, or a numerical method, the homework stops feeling abstract. time management is still real — i protect deep-work blocks for coding, numerics, and hardware and treat the class deadlines as hard constraints.'
+                    },
+                    {
+                        q: 'do your independent projects usually go beyond what you are learning in class?',
+                        a: 'almost always. class gives the foundations; the projects force the next layer — sparse solvers, contact models, real motor dynamics, manufacturing constraints, density filtering, and early sciml experiments. that gap is intentional. it is how i figure out what i still need to learn.'
+                    },
+                    {
+                        q: 'what concepts have you taught yourself outside school?',
+                        a: 'simp topology optimization, density filtering and heaviside projection, custom stiffness-matrix assembly, damped least-squares inverse kinematics, basic multibody contact, sparse numerical linear algebra that keeps the browser and c++ solvers stable, and the beginnings of physics-informed / scientific machine learning approaches for engineering problems.'
+                    }
+                ]
+            },
+            {
+                label: 'looking ahead',
+                options: [{
+                        q: 'what kind of research would you want to participate in?',
+                        a: 'computational design methods that respect manufacturing and dynamics constraints from the start, physics-informed / sciml techniques for modeling and optimization, or robotics / mechatronics work where the structural design and the control policy are co-optimized. anything that keeps the simulation and the learning honest about the physical plant.'
+                    },
+                    {
+                        q: 'do you want to pursue graduate school?',
+                        a: 'likely yes, especially if it lets me go deeper on computational mechanics, quantitative scientific computing, or sciml while still staying close to hardware validation or real systems when it makes sense. the exact timing depends on finding the right group and problem, not just collecting another degree.'
+                    },
+                    {
+                        q: 'what kind of engineer / computational scientist do you want to be by the end of university?',
+                        a: 'someone who can take a structural, dynamic, or multiphysics problem, write or adapt the numerical and learning-based tools, produce a design or model that respects real constraints, and then stand next to the physical prototype (or the high-fidelity simulation) and explain why the numbers matched (or why they did not). fluent in both the continuous math and the discrete code, comfortable with sciml methods, and still willing to pick up a screwdriver.'
+                    }
+                ]
             }
-        ]
-    },
-    {
-        label: 'how it started',
-        options: [
-            {
-                q: 'when did you start programming?',
-                a: 'seriously around early high school. started with simple scripts and web stuff, then moved into python for numerics and c++ when i needed speed for the dynamics and fea tools. the programming side grew naturally out of wanting better tools for the engineering and scientific computing problems i was already interested in.'
-            },
-            {
-                q: 'when did you start working with cad?',
-                a: 'mid high school, once i needed real geometry for the robot links and fixtures. parametric cad became the bridge between the kinematics numbers and the parts i could actually print or machine. now it is just part of the normal loop — model, analyze, revise — whether the end goal is a physical prototype or a pure simulation study.'
-            },
-            {
-                q: 'when did you start building physical projects?',
-                a: 'the 2r planar robot paddle was the first real mechatronics build that closed the full loop: camera → kinematics → pid → motors. before that it was smaller electronics and prints, but that project is when software, numerics, and hardware stopped being separate hobbies.'
-            }
-        ]
-    },
-    {
-        label: 'how you work',
-        options: [
-            {
-                q: 'what made you start writing your own engineering software?',
-                a: 'commercial tools are great until you want to change the algorithm or just understand what is happening under the hood. for topology optimization, the browser fea playground, and the generative cto engine i wanted the math to be mine — so i could swap filters, change the objective, experiment with physics-informed layers, or run it in a browser without a license. building the solvers forced me to actually learn the methods instead of treating them as black boxes.'
-            },
-            {
-                q: 'why are you so interested in computational mechanics and sciml?',
-                a: 'because most of the interesting problems sit at the intersection of continuum mechanics, numerics, scientific computing, and machine learning. once you can assemble a stiffness matrix, filter a density field, integrate a multibody system, or train a physics-informed model yourself, the commercial packages stop feeling magical and start feeling like tools you can improve. that is the part i enjoy most.'
-            },
-            {
-                q: 'why do you combine software, numerics, and mechanical systems?',
-                a: 'a lot of modern engineering work is already computational — fea, optimization, controls, digital twins, sciml. if you only know the theory or only know the code, you miss half the design loop. writing the tools lets me test ideas faster, inject learning-based components where they make sense, and understand the assumptions that commercial software quietly makes.'
-            }
-        ]
-    },
-    {
-        label: 'what you care about',
-        options: [
-            {
-                q: 'what area of engineering interests you the most?',
-                a: 'computational mechanics, quantitative scientific computing, and sciml right now — topology optimization, custom fea / cfd pipelines, physics-informed methods, and the robotics / kinematics side that turns those designs into things that move. i also keep coming back to dynamics simulations and digital twins because they force you to be honest about energy, contact, and model fidelity.'
-            },
-            {
-                q: 'what area are you currently trying to learn more about?',
-                a: 'deeper numerical methods for large sparse systems, better manufacturing constraints inside topology optimization, more robust contact / impact formulations, and physics-informed / scientific machine learning techniques for system identification, surrogate modeling, and design. also starting to look harder at cyber-physical security for industrial control systems and quantitative modeling of markets — still early, but both sit at cool intersections.'
-            },
-            {
-                q: 'do you consider yourself more of a computational engineer, software developer, or mechatronics engineer?',
-                a: 'computational engineer with a strong mechatronics streak is probably the honest label. the projects that feel most like “me” are the ones that need continuum models, numerics or sciml methods, and sometimes a physical plant at the same time. pure software and pure structures work are both in service of that middle ground.'
-            }
-        ]
-    },
-    {
-        label: 'where you are headed',
-        options: [
-            {
-                q: 'what field do you want to specialize in?',
-                a: 'computational mechanics, quantitative scientific computing, and design automation / sciml — topology optimization, custom simulation pipelines, physics-informed modeling, and the robotics / control layer that turns optimized structures into working systems. i want the software, the numerics, and the hardware (when it exists) to stay tightly coupled.'
-            },
-            {
-                q: 'do you want to pursue research or industry?',
-                a: 'both, ideally. research for the deep methods, open questions, and sciml techniques; industry for the constraint of real hardware, schedules, and manufacturing. the best work i have done so far has always had a foot in each.'
-            },
-            {
-                q: 'do you want to eventually work on your own projects/company?',
-                a: 'yes. long term i want the freedom to pick the problems and ship tools or products that actually get used. a company is one path; strong independent projects and open scientific computing tools are another. either way the goal is the same — keep building things that close the loop between simulation, learning, and the physical world.'
-            }
-        ]
-    },
-    {
-        label: 'school & learning',
-        options: [
-            {
-                q: 'why did you take such a heavy stem course load?',
-                a: 'because the independent projects were already asking for the math, physics, and numerical methods. ap physics, calc, dual enrollment, and the engineering associate work were not just resume padding — they were the language i needed to make the fea, controls, dynamics, and early sciml-style code trustworthy.'
-            },
-            {
-                q: 'which class influenced your interests the most?',
-                a: 'ap physics and the college-level statics / dynamics style courses, plus the numerical linear algebra and programming work that grew out of them. once forces, energy, free-body diagrams, and discrete solvers stopped being homework and started being the language of the robot arm, the topology runs, and the custom assemblers, everything clicked into place.'
-            },
-            {
-                q: 'how did ap physics affect the way you approach computational work?',
-                a: 'it trained me to start from conservation laws and free-body diagrams instead of jumping straight to software or a black-box model. even when i am writing a solver or a physics-informed network, i still ask “where does the energy go?” and “what are the boundary conditions really doing?” that habit came from physics.'
-            }
-        ]
-    },
-    {
-        label: 'projects & self-teaching',
-        options: [
-            {
-                q: 'how do you balance coursework with independent engineering projects?',
-                a: 'the projects usually become the reason the coursework matters. when a class covers something i need for the robot, the optimizer, or a numerical method, the homework stops feeling abstract. time management is still real — i protect deep-work blocks for coding, numerics, and hardware and treat the class deadlines as hard constraints.'
-            },
-            {
-                q: 'do your independent projects usually go beyond what you are learning in class?',
-                a: 'almost always. class gives the foundations; the projects force the next layer — sparse solvers, contact models, real motor dynamics, manufacturing constraints, density filtering, and early sciml experiments. that gap is intentional. it is how i figure out what i still need to learn.'
-            },
-            {
-                q: 'what concepts have you taught yourself outside school?',
-                a: 'simp topology optimization, density filtering and heaviside projection, custom stiffness-matrix assembly, damped least-squares inverse kinematics, basic multibody contact, sparse numerical linear algebra that keeps the browser and c++ solvers stable, and the beginnings of physics-informed / scientific machine learning approaches for engineering problems.'
-            }
-        ]
-    },
-    {
-        label: 'looking ahead',
-        options: [
-            {
-                q: 'what kind of research would you want to participate in?',
-                a: 'computational design methods that respect manufacturing and dynamics constraints from the start, physics-informed / sciml techniques for modeling and optimization, or robotics / mechatronics work where the structural design and the control policy are co-optimized. anything that keeps the simulation and the learning honest about the physical plant.'
-            },
-            {
-                q: 'do you want to pursue graduate school?',
-                a: 'likely yes, especially if it lets me go deeper on computational mechanics, quantitative scientific computing, or sciml while still staying close to hardware validation or real systems when it makes sense. the exact timing depends on finding the right group and problem, not just collecting another degree.'
-            },
-            {
-                q: 'what kind of engineer / computational scientist do you want to be by the end of university?',
-                a: 'someone who can take a structural, dynamic, or multiphysics problem, write or adapt the numerical and learning-based tools, produce a design or model that respects real constraints, and then stand next to the physical prototype (or the high-fidelity simulation) and explain why the numbers matched (or why they did not). fluent in both the continuous math and the discrete code, comfortable with sciml methods, and still willing to pick up a screwdriver.'
-            }
-        ]
-    }
-];
+        ];
 
         let stageIndex = 0;
         let isBusy = false;
@@ -1590,7 +1632,7 @@ const stages = [
             setTimeout(() => toggle.classList.remove('is-clicking'), 320);
 
             if (panel.classList.contains('hidden')) {
-                setTimeout(openPanel, 120);
+                openPanel(); // no delay: opens on the same frame
             } else {
                 closePanel();
             }
@@ -1644,7 +1686,10 @@ const stages = [
                     const target = page.querySelector(href);
                     if (!target) return;
                     e.preventDefault();
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
                 });
             });
         }
@@ -1748,10 +1793,16 @@ const stages = [
 
 window.openOverviewModal = (title, summary, why, learned, challenges) => {
     document.getElementById('overview-title').innerHTML = title;
-    document.getElementById('overview-summary').innerHTML = summary || "Lorem ipsum dolor sit amet, consectetur adipiscing elit.";
-    document.getElementById('overview-why').innerHTML = why || "Lorem ipsum dolor sit amet, sed do eiusmod tempor incididunt ut labore.";
-    document.getElementById('overview-learned').innerHTML = learned || "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi.";
-    document.getElementById('overview-challenges').innerHTML = challenges || "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.";
+    Object.entries({
+        summary,
+        why,
+        learned,
+        challenges
+    }).forEach(([key, text]) => {
+        const el = document.getElementById('overview-' + key);
+        el.innerHTML = text || '';
+        el.parentElement.hidden = !text;
+    });
 
     const modal = document.getElementById('overview-modal');
     if (modal) {
@@ -1834,9 +1885,9 @@ window.initLabSpotlight = function initLabSpotlight() {
             // one short sentence from why — soft cap so the card stays balanced
             const why = project.why.trim().replace(/\s+/g, ' ');
             const firstSentence = (why.match(/^[^.!?]+[.!?]?/) || [why])[0];
-            extra = firstSentence.length > 190
-                ? firstSentence.slice(0, 187).replace(/\s+\S*$/, '') + '…'
-                : firstSentence;
+            extra = firstSentence.length > 190 ?
+                firstSentence.slice(0, 187).replace(/\s+\S*$/, '') + '…' :
+                firstSentence;
         }
         descEl.textContent = extra ? `${base} ${extra}` : base;
     }
@@ -1907,9 +1958,11 @@ window.initLabSpotlight = function initLabSpotlight() {
         videoEl.src = sim.videoSrc;
         videoEl.load();
         const tryPlay = () => {
-            videoEl.play().catch(() => {});
+            if (!document.body.classList.contains('page-open')) videoEl.play().catch(() => {});
         };
-        videoEl.addEventListener('loadeddata', tryPlay, { once: true });
+        videoEl.addEventListener('loadeddata', tryPlay, {
+            once: true
+        });
         if (videoEl.readyState >= 2) tryPlay();
 
         const card = document.getElementById('lab-sim-slot');
@@ -1935,101 +1988,8 @@ window.initLabSpotlight = function initLabSpotlight() {
     }
 };
 
-async function updateDiscordCard() {
-    const statusCard = document.querySelector('.status-card');
-    const statusAvatar = document.querySelector('.status-avatar');
-    const statusDot = document.querySelector('.discord-status-dot');
-    const statusIndicator = document.getElementById('discord-status-indicator');
-    const statusName = document.querySelector('.status-info h3');
-    const statusText = document.querySelector('.status-info p');
-
-    const userId = "1056634135961153576";
-
-    if (statusCard) statusCard.classList.add('loading');
-
-    try {
-        const response = await fetch(`https://api.lanyard.rest/v1/users/${userId}`);
-        if (!response.ok) throw new Error('Network status payload mismatch error');
-
-        const data = await response.json();
-
-        if (data.success && data.data) {
-            const presence = data.data;
-            const currentStatus = presence.discord_status || 'offline';
-
-            if (statusAvatar && presence.discord_user.avatar) {
-                const targetSrc = `https://cdn.discordapp.com/avatars/${userId}/${presence.discord_user.avatar}.png?size=128`;
-                if (statusAvatar.src !== targetSrc) {
-                    statusAvatar.src = targetSrc;
-                    statusAvatar.alt = `${presence.discord_user.global_name || presence.discord_user.username}'s Profile`;
-                }
-            }
-
-            if (statusName) {
-                const targetName = presence.discord_user.global_name || presence.discord_user.username;
-                if (statusName.textContent !== targetName) statusName.textContent = targetName;
-            }
-
-            if (statusDot) {
-                let statusColor = '#80848e';
-                switch (currentStatus) {
-                    case 'online':
-                        statusColor = '#23a55a';
-                        break;
-                    case 'idle':
-                        statusColor = '#f0b232';
-                        break;
-                    case 'dnd':
-                        statusColor = '#f23f43';
-                        break;
-                    default:
-                        statusColor = '#80848e';
-                }
-                if (statusDot.style.backgroundColor !== statusColor) {
-                    statusDot.style.backgroundColor = statusColor;
-                }
-            }
-
-            if (statusIndicator) {
-                const targetClass = `discord-status-aesthetic status-${currentStatus}`;
-                if (statusIndicator.className !== targetClass) {
-                    statusIndicator.className = targetClass;
-                }
-            }
-
-            if (statusText) {
-                let newText = '';
-                if (presence.custom_status) {
-                    if (presence.custom_status.emoji && presence.custom_status.emoji.name) {
-                        newText += presence.custom_status.emoji.name + ' ';
-                    }
-                    newText += presence.custom_status.text || '';
-                    newText = newText.trim() || 'Active now';
-                } else if (presence.activities && presence.activities.length > 0) {
-                    const activeGame = presence.activities.find(act => act.type !== 4);
-                    newText = activeGame ? `Playing ${activeGame.name}` : currentStatus.toUpperCase();
-                } else {
-                    newText = currentStatus === 'offline' ? 'offline right now' : 'online / active';
-                }
-                if (statusText.textContent !== newText) statusText.textContent = newText;
-            }
-        }
-    } catch (err) {
-        console.error("Lanyard payload syncing optimization abort:", err);
-        if (statusText) statusText.textContent = "playing with finite element analysis . . .";
-        if (statusIndicator) {
-            statusIndicator.className = 'discord-status-aesthetic status-offline';
-        }
-    } finally {
-        if (statusCard) statusCard.classList.remove('loading');
-    }
-}
-
 document.addEventListener('DOMContentLoaded', () => {
     new Portfolio();
-    if (typeof updateDiscordCard === 'function') {
-        updateDiscordCard();
-    }
 });
 
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -2049,377 +2009,686 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
    ========================================================= */
 
 const TRIVIA_TOPICS = {
-  all: {
-    id: "all",
-    label: "all topics",
-    desc: "mixed bag across everything",
-    icon: "fa-solid fa-globe"
-  },
-  fea: {
-    id: "fea",
-    label: "fea / mechanics",
-    desc: "fem, meshes, stiffness, boundary conditions",
-    icon: "fa-solid fa-cube"
-  },
-  topo: {
-    id: "topo",
-    label: "topology opt",
-    desc: "simp, filters, compliance, volume fraction",
-    icon: "fa-solid fa-bezier-curve"
-  },
-  robotics: {
-    id: "robotics",
-    label: "robotics",
-    desc: "ik, jacobians, singularities, dofs",
-    icon: "fa-solid fa-robot"
-  },
-  dynamics: {
-    id: "dynamics",
-    label: "dynamics",
-    desc: "natural frequency, energy, resonance, lagrange",
-    icon: "fa-solid fa-wave-square"
-  },
-  controls: {
-    id: "controls",
-    label: "controls",
-    desc: "pid, lqr, windup, settling time",
-    icon: "fa-solid fa-sliders"
-  },
-  numerics: {
-    id: "numerics",
-    label: "numerics",
-    desc: "sparse matrices, web workers, conditioning",
-    icon: "fa-solid fa-code"
-  }
+    all: {
+        id: "all",
+        label: "all topics",
+        desc: "mixed bag across everything",
+        icon: "fa-solid fa-globe"
+    },
+    fea: {
+        id: "fea",
+        label: "fea / mechanics",
+        desc: "fem, meshes, stiffness, boundary conditions",
+        icon: "fa-solid fa-cube"
+    },
+    topo: {
+        id: "topo",
+        label: "topology opt",
+        desc: "simp, filters, compliance, volume fraction",
+        icon: "fa-solid fa-bezier-curve"
+    },
+    robotics: {
+        id: "robotics",
+        label: "robotics",
+        desc: "ik, jacobians, singularities, dofs",
+        icon: "fa-solid fa-robot"
+    },
+    dynamics: {
+        id: "dynamics",
+        label: "dynamics",
+        desc: "natural frequency, energy, resonance, lagrange",
+        icon: "fa-solid fa-wave-square"
+    },
+    controls: {
+        id: "controls",
+        label: "controls",
+        desc: "pid, lqr, windup, settling time",
+        icon: "fa-solid fa-sliders"
+    },
+    numerics: {
+        id: "numerics",
+        label: "numerics",
+        desc: "sparse matrices, web workers, conditioning",
+        icon: "fa-solid fa-code"
+    }
 };
 
 const TRIVIA_QUESTIONS = {
-  fea: {
-    foundational: [
-      { q: "what does fem stand for in structural analysis?", options: ["finite element method", "force energy model", "flexible elastic material", "frequency excitation mode"], answer: 0 },
-      { q: "young's modulus has units of:", options: ["force", "stress (pressure)", "energy", "dimensionless"], answer: 1 },
-      { q: "which boundary condition fixes a displacement value?", options: ["neumann", "dirichlet", "robin", "mixed"], answer: 1 },
-      { q: "mesh refinement generally aims to reduce:", options: ["material cost", "discretization error", "young's modulus", "poisson's ratio"], answer: 1 },
-      { q: "poisson's ratio describes:", options: ["density change with temperature", "lateral contraction vs axial extension", "fatigue life", "thermal conductivity"], answer: 1 },
-      { q: "safety factor is roughly:", options: ["strength / applied stress", "stress / strain", "mass / volume", "force / area only"], answer: 0 },
-      { q: "degrees of freedom in a planar 2r robot arm:", options: ["1", "2", "3", "6"], answer: 1 },
-      { q: "hooke's law relates force to:", options: ["mass × acceleration", "spring stiffness × extension", "pressure × area", "torque × angle"], answer: 1 },
-      { q: "in a linear spring, force is proportional to:", options: ["velocity", "acceleration", "displacement", "jerk"], answer: 2 },
-      { q: "compliance in structural optimization is a measure of:", options: ["mass", "flexibility (work done by loads)", "volume fraction", "mesh quality"], answer: 1 }
-    ],
-    intermediate: [
-      { q: "a patch test in finite elements checks whether an element can:", options: ["handle large deformation", "represent constant stress/strain states exactly", "run in real time", "export to stl"], answer: 1 },
-      { q: "the discrete system that results from finite-element spatial discretization of linear elasticity is typically:", options: ["a dense unconstrained ode", "a large sparse linear system Ku = f", "a pure eigenvalue problem with no loads", "a set of independent scalar equations"], answer: 1 },
-      { q: "ill-conditioning of the stiffness matrix can be worsened by:", options: ["good element aspect ratios", "near-incompressibility or highly distorted elements", "using sparse storage", "applying dirichlet conditions"], answer: 1 },
-      { q: "mesh dependency in topology optimization means:", options: ["the design stays the same under refinement", "the optimized layout changes unwantedly when the mesh is refined", "the mesh cannot be generated", "only triangular elements are allowed"], answer: 1 },
-      { q: "the main computational bottleneck of a large 3-d linear elastic solve is often:", options: ["drawing the mesh", "assembling and solving the sparse system Ku = f", "writing the input deck by hand", "choosing the color map"], answer: 1 },
-      { q: "csr (compressed sparse row) stores:", options: ["only the diagonal", "values, column indices, and row pointers", "a full dense copy", "only upper triangular entries"], answer: 1 },
-      { q: "a sparse matrix is one where:", options: ["most entries are zero", "all entries are equal", "the matrix is singular", "rows sum to one"], answer: 0 },
-      { q: "the condition number of a matrix roughly measures:", options: ["its sparsity", "sensitivity of the solution to perturbations", "the number of nonzeros", "its rank only"], answer: 1 }
-    ],
-    advanced: [
-      { q: "a krylov subspace is generated by:", options: ["random sampling only", "repeated matrix-vector products with a starting vector", "svd of the full matrix", "finite-difference stencils"], answer: 1 },
-      { q: "preconditioning an iterative solver aims to:", options: ["increase the condition number", "cluster eigenvalues so the solver converges in fewer iterations", "make the matrix dense", "eliminate the residual entirely in one step always"], answer: 1 },
-      { q: "the frobenius norm of a matrix is:", options: ["the largest singular value only", "sqrt of the sum of squared entries", "the determinant", "the trace"], answer: 1 },
-      { q: "anisotropic fdm strength means:", options: ["properties are identical in every direction", "interlayer strength is often much lower than filament-direction strength", "poisson's ratio is always 0.5", "young's modulus is infinite"], answer: 1 }
-    ]
-  },
+    fea: {
+        foundational: [{
+                q: "what does fem stand for in structural analysis?",
+                options: ["finite element method", "force energy model", "flexible elastic material", "frequency excitation mode"],
+                answer: 0
+            },
+            {
+                q: "young's modulus has units of:",
+                options: ["force", "stress (pressure)", "energy", "dimensionless"],
+                answer: 1
+            },
+            {
+                q: "which boundary condition fixes a displacement value?",
+                options: ["neumann", "dirichlet", "robin", "mixed"],
+                answer: 1
+            },
+            {
+                q: "mesh refinement generally aims to reduce:",
+                options: ["material cost", "discretization error", "young's modulus", "poisson's ratio"],
+                answer: 1
+            },
+            {
+                q: "poisson's ratio describes:",
+                options: ["density change with temperature", "lateral contraction vs axial extension", "fatigue life", "thermal conductivity"],
+                answer: 1
+            },
+            {
+                q: "safety factor is roughly:",
+                options: ["strength / applied stress", "stress / strain", "mass / volume", "force / area only"],
+                answer: 0
+            },
+            {
+                q: "degrees of freedom in a planar 2r robot arm:",
+                options: ["1", "2", "3", "6"],
+                answer: 1
+            },
+            {
+                q: "hooke's law relates force to:",
+                options: ["mass × acceleration", "spring stiffness × extension", "pressure × area", "torque × angle"],
+                answer: 1
+            },
+            {
+                q: "in a linear spring, force is proportional to:",
+                options: ["velocity", "acceleration", "displacement", "jerk"],
+                answer: 2
+            },
+            {
+                q: "compliance in structural optimization is a measure of:",
+                options: ["mass", "flexibility (work done by loads)", "volume fraction", "mesh quality"],
+                answer: 1
+            }
+        ],
+        intermediate: [{
+                q: "a patch test in finite elements checks whether an element can:",
+                options: ["handle large deformation", "represent constant stress/strain states exactly", "run in real time", "export to stl"],
+                answer: 1
+            },
+            {
+                q: "the discrete system that results from finite-element spatial discretization of linear elasticity is typically:",
+                options: ["a dense unconstrained ode", "a large sparse linear system Ku = f", "a pure eigenvalue problem with no loads", "a set of independent scalar equations"],
+                answer: 1
+            },
+            {
+                q: "ill-conditioning of the stiffness matrix can be worsened by:",
+                options: ["good element aspect ratios", "near-incompressibility or highly distorted elements", "using sparse storage", "applying dirichlet conditions"],
+                answer: 1
+            },
+            {
+                q: "mesh dependency in topology optimization means:",
+                options: ["the design stays the same under refinement", "the optimized layout changes unwantedly when the mesh is refined", "the mesh cannot be generated", "only triangular elements are allowed"],
+                answer: 1
+            },
+            {
+                q: "the main computational bottleneck of a large 3-d linear elastic solve is often:",
+                options: ["drawing the mesh", "assembling and solving the sparse system Ku = f", "writing the input deck by hand", "choosing the color map"],
+                answer: 1
+            },
+            {
+                q: "csr (compressed sparse row) stores:",
+                options: ["only the diagonal", "values, column indices, and row pointers", "a full dense copy", "only upper triangular entries"],
+                answer: 1
+            },
+            {
+                q: "a sparse matrix is one where:",
+                options: ["most entries are zero", "all entries are equal", "the matrix is singular", "rows sum to one"],
+                answer: 0
+            },
+            {
+                q: "the condition number of a matrix roughly measures:",
+                options: ["its sparsity", "sensitivity of the solution to perturbations", "the number of nonzeros", "its rank only"],
+                answer: 1
+            }
+        ],
+        advanced: [{
+                q: "a krylov subspace is generated by:",
+                options: ["random sampling only", "repeated matrix-vector products with a starting vector", "svd of the full matrix", "finite-difference stencils"],
+                answer: 1
+            },
+            {
+                q: "preconditioning an iterative solver aims to:",
+                options: ["increase the condition number", "cluster eigenvalues so the solver converges in fewer iterations", "make the matrix dense", "eliminate the residual entirely in one step always"],
+                answer: 1
+            },
+            {
+                q: "the frobenius norm of a matrix is:",
+                options: ["the largest singular value only", "sqrt of the sum of squared entries", "the determinant", "the trace"],
+                answer: 1
+            },
+            {
+                q: "anisotropic fdm strength means:",
+                options: ["properties are identical in every direction", "interlayer strength is often much lower than filament-direction strength", "poisson's ratio is always 0.5", "young's modulus is infinite"],
+                answer: 1
+            }
+        ]
+    },
 
-  topo: {
-    foundational: [
-      { q: "compliance in structural optimization is a measure of:", options: ["mass", "flexibility (work done by loads)", "volume fraction", "mesh quality"], answer: 1 },
-      { q: "volume fraction in topology optimization is:", options: ["always 1.0", "the allowed solid volume divided by design domain volume", "the same as density filter radius", "a free parameter with no constraint"], answer: 1 },
-      { q: "mesh refinement generally aims to reduce:", options: ["material cost", "discretization error", "young's modulus", "poisson's ratio"], answer: 1 },
-      { q: "safety factor is roughly:", options: ["strength / applied stress", "stress / strain", "mass / volume", "force / area only"], answer: 0 }
-    ],
-    intermediate: [
-      { q: "in simp topology optimization, the penalization exponent p is typically:", options: ["less than 1", "equal to 1", "around 3 or higher", "exactly 0"], answer: 2 },
-      { q: "checkerboarding in topology optimization is primarily controlled by:", options: ["raising the volume fraction", "density or sensitivity filtering", "using denser matrices", "switching to explicit dynamics"], answer: 1 },
-      { q: "heaviside projection in topology optimization is used to:", options: ["increase mesh density", "push intermediate densities toward 0 or 1", "compute the jacobian", "assemble the force vector"], answer: 1 },
-      { q: "the adjoint method in topology optimization is valued because it:", options: ["avoids assembling the stiffness matrix", "gives all design sensitivities at roughly the cost of one extra solve", "eliminates the need for a filter", "works only for nonlinear materials"], answer: 1 },
-      { q: "mesh dependency in topology optimization means:", options: ["the design stays the same under refinement", "the optimized layout changes unwantedly when the mesh is refined", "the mesh cannot be generated", "only triangular elements are allowed"], answer: 1 },
-      { q: "a pareto-optimal design is one where:", options: ["all objectives are simultaneously at their individual unconstrained optima", "no objective can be improved without worsening at least one other", "the volume fraction is exactly 0.5", "the mesh is uniform"], answer: 1 }
-    ],
-    advanced: [
-      { q: "in the oc (optimality criteria) update for compliance minimization, the lagrange multiplier primarily enforces:", options: ["mesh quality", "the volume constraint", "time-step stability", "shader precision"], answer: 1 },
-      { q: "continuation (homotopy) in topology optimization is used to:", options: ["skip the volume constraint", "gradually tighten difficult parameters (e.g. β or p) while tracking solutions", "replace the density field with a level set only", "run the solver on the gpu exclusively"], answer: 1 },
-      { q: "morphological closing (dilation then erosion) in density fields is mainly used to:", options: ["increase compliance artificially", "enforce a minimum length scale / fill small holes", "compute the adjoint", "replace the stiffness matrix"], answer: 1 },
-      { q: "a level-set representation of a boundary stores the interface as:", options: ["an explicit triangle mesh only", "the zero contour of a higher-dimensional scalar function", "a list of spring constants", "a dense pixel buffer without gradients"], answer: 1 }
-    ]
-  },
+    topo: {
+        foundational: [{
+                q: "compliance in structural optimization is a measure of:",
+                options: ["mass", "flexibility (work done by loads)", "volume fraction", "mesh quality"],
+                answer: 1
+            },
+            {
+                q: "volume fraction in topology optimization is:",
+                options: ["always 1.0", "the allowed solid volume divided by design domain volume", "the same as density filter radius", "a free parameter with no constraint"],
+                answer: 1
+            },
+            {
+                q: "mesh refinement generally aims to reduce:",
+                options: ["material cost", "discretization error", "young's modulus", "poisson's ratio"],
+                answer: 1
+            },
+            {
+                q: "safety factor is roughly:",
+                options: ["strength / applied stress", "stress / strain", "mass / volume", "force / area only"],
+                answer: 0
+            }
+        ],
+        intermediate: [{
+                q: "in simp topology optimization, the penalization exponent p is typically:",
+                options: ["less than 1", "equal to 1", "around 3 or higher", "exactly 0"],
+                answer: 2
+            },
+            {
+                q: "checkerboarding in topology optimization is primarily controlled by:",
+                options: ["raising the volume fraction", "density or sensitivity filtering", "using denser matrices", "switching to explicit dynamics"],
+                answer: 1
+            },
+            {
+                q: "heaviside projection in topology optimization is used to:",
+                options: ["increase mesh density", "push intermediate densities toward 0 or 1", "compute the jacobian", "assemble the force vector"],
+                answer: 1
+            },
+            {
+                q: "the adjoint method in topology optimization is valued because it:",
+                options: ["avoids assembling the stiffness matrix", "gives all design sensitivities at roughly the cost of one extra solve", "eliminates the need for a filter", "works only for nonlinear materials"],
+                answer: 1
+            },
+            {
+                q: "mesh dependency in topology optimization means:",
+                options: ["the design stays the same under refinement", "the optimized layout changes unwantedly when the mesh is refined", "the mesh cannot be generated", "only triangular elements are allowed"],
+                answer: 1
+            },
+            {
+                q: "a pareto-optimal design is one where:",
+                options: ["all objectives are simultaneously at their individual unconstrained optima", "no objective can be improved without worsening at least one other", "the volume fraction is exactly 0.5", "the mesh is uniform"],
+                answer: 1
+            }
+        ],
+        advanced: [{
+                q: "in the oc (optimality criteria) update for compliance minimization, the lagrange multiplier primarily enforces:",
+                options: ["mesh quality", "the volume constraint", "time-step stability", "shader precision"],
+                answer: 1
+            },
+            {
+                q: "continuation (homotopy) in topology optimization is used to:",
+                options: ["skip the volume constraint", "gradually tighten difficult parameters (e.g. β or p) while tracking solutions", "replace the density field with a level set only", "run the solver on the gpu exclusively"],
+                answer: 1
+            },
+            {
+                q: "morphological closing (dilation then erosion) in density fields is mainly used to:",
+                options: ["increase compliance artificially", "enforce a minimum length scale / fill small holes", "compute the adjoint", "replace the stiffness matrix"],
+                answer: 1
+            },
+            {
+                q: "a level-set representation of a boundary stores the interface as:",
+                options: ["an explicit triangle mesh only", "the zero contour of a higher-dimensional scalar function", "a list of spring constants", "a dense pixel buffer without gradients"],
+                answer: 1
+            }
+        ]
+    },
 
-  robotics: {
-    foundational: [
-      { q: "degrees of freedom in a planar 2r robot arm:", options: ["1", "2", "3", "6"], answer: 1 },
-      { q: "an end effector is:", options: ["the base of the robot", "the tool or gripper at the distal end", "a type of joint", "a control gain"], answer: 1 },
-      { q: "the jacobian matrix in robotics maps:", options: ["forces to torques only", "joint velocities to end-effector velocities", "masses to accelerations", "pixels to coordinates"], answer: 1 },
-      { q: "forward kinematics computes:", options: ["joint angles from tip pose", "tip pose from joint angles", "torques from forces", "gains from error"], answer: 1 }
-    ],
-    intermediate: [
-      { q: "a singularity in a robot jacobian means:", options: ["the arm is at maximum speed", "the matrix loses rank and some tip motions become impossible", "all joints are locked", "the controller has zero error"], answer: 1 },
-      { q: "damped least squares is used near singularities to:", options: ["increase joint speeds", "trade some accuracy for smoother joint motion", "remove all damping", "compute forward kinematics only"], answer: 1 },
-      { q: "a homogeneous transformation matrix is typically:", options: ["2×2", "3×3", "4×4", "n×n for n dofs"], answer: 2 },
-      { q: "in damped least squares the damping factor λ primarily:", options: ["increases cartesian accuracy at all costs", "limits joint velocity when the jacobian is nearly singular", "removes the need for a pseudoinverse", "sets the volume fraction"], answer: 1 }
-    ],
-    advanced: [
-      { q: "the moore-penrose pseudoinverse satisfies how many penrose conditions?", options: ["1", "2", "4", "6"], answer: 2 },
-      { q: "velocity-level contact constraints are preferred over pure position-level corrections because they:", options: ["are easier to code and always add energy", "better respect impact maps and energy consistency", "remove the need for a coefficient of restitution", "only work for soft bodies"], answer: 1 }
-    ]
-  },
+    robotics: {
+        foundational: [{
+                q: "degrees of freedom in a planar 2r robot arm:",
+                options: ["1", "2", "3", "6"],
+                answer: 1
+            },
+            {
+                q: "an end effector is:",
+                options: ["the base of the robot", "the tool or gripper at the distal end", "a type of joint", "a control gain"],
+                answer: 1
+            },
+            {
+                q: "the jacobian matrix in robotics maps:",
+                options: ["forces to torques only", "joint velocities to end-effector velocities", "masses to accelerations", "pixels to coordinates"],
+                answer: 1
+            },
+            {
+                q: "forward kinematics computes:",
+                options: ["joint angles from tip pose", "tip pose from joint angles", "torques from forces", "gains from error"],
+                answer: 1
+            }
+        ],
+        intermediate: [{
+                q: "a singularity in a robot jacobian means:",
+                options: ["the arm is at maximum speed", "the matrix loses rank and some tip motions become impossible", "all joints are locked", "the controller has zero error"],
+                answer: 1
+            },
+            {
+                q: "damped least squares is used near singularities to:",
+                options: ["increase joint speeds", "trade some accuracy for smoother joint motion", "remove all damping", "compute forward kinematics only"],
+                answer: 1
+            },
+            {
+                q: "a homogeneous transformation matrix is typically:",
+                options: ["2×2", "3×3", "4×4", "n×n for n dofs"],
+                answer: 2
+            },
+            {
+                q: "in damped least squares the damping factor λ primarily:",
+                options: ["increases cartesian accuracy at all costs", "limits joint velocity when the jacobian is nearly singular", "removes the need for a pseudoinverse", "sets the volume fraction"],
+                answer: 1
+            }
+        ],
+        advanced: [{
+                q: "the moore-penrose pseudoinverse satisfies how many penrose conditions?",
+                options: ["1", "2", "4", "6"],
+                answer: 2
+            },
+            {
+                q: "velocity-level contact constraints are preferred over pure position-level corrections because they:",
+                options: ["are easier to code and always add energy", "better respect impact maps and energy consistency", "remove the need for a coefficient of restitution", "only work for soft bodies"],
+                answer: 1
+            }
+        ]
+    },
 
-  dynamics: {
-    foundational: [
-      { q: "natural frequency is the frequency at which a system:", options: ["fails", "oscillates freely after disturbance", "reaches steady state under force", "dissipates all energy"], answer: 1 },
-      { q: "in a linear spring, force is proportional to:", options: ["velocity", "acceleration", "displacement", "jerk"], answer: 2 },
-      { q: "hooke's law relates force to:", options: ["mass × acceleration", "spring stiffness × extension", "pressure × area", "torque × angle"], answer: 1 },
-      { q: "the reynolds number is a ratio of:", options: ["inertial to viscous forces", "stress to strain", "kinetic to potential energy", "length to diameter"], answer: 0 }
-    ],
-    intermediate: [
-      { q: "energy drift in a dynamics simulation often signals:", options: ["perfect conservation", "a numerical issue in integration or contact treatment", "too large a safety factor", "incorrect young's modulus"], answer: 1 },
-      { q: "in a base-excitation problem the input is typically:", options: ["an applied force on the mass", "a prescribed motion of the support", "a temperature field", "a random material property"], answer: 1 },
-      { q: "resonance occurs when a driving frequency approaches:", options: ["zero", "a natural frequency of the system", "the nyquist frequency only", "machine precision"], answer: 1 },
-      { q: "lagrange multipliers appear when:", options: ["you minimize an unconstrained objective", "you enforce constraints in optimization or dynamics", "you compute a simple average", "you render a shader"], answer: 1 }
-    ],
-    advanced: [
-      { q: "the open-loop eigenvalues of an inverted pendulum linearized about upright typically include:", options: ["only stable left-half-plane poles", "at least one unstable (positive real part) pole", "only pure imaginary poles", "no eigenvalues"], answer: 1 },
-      { q: "velocity-level contact constraints are preferred over pure position-level corrections because they:", options: ["are easier to code and always add energy", "better respect impact maps and energy consistency", "remove the need for a coefficient of restitution", "only work for soft bodies"], answer: 1 }
-    ]
-  },
+    dynamics: {
+        foundational: [{
+                q: "natural frequency is the frequency at which a system:",
+                options: ["fails", "oscillates freely after disturbance", "reaches steady state under force", "dissipates all energy"],
+                answer: 1
+            },
+            {
+                q: "in a linear spring, force is proportional to:",
+                options: ["velocity", "acceleration", "displacement", "jerk"],
+                answer: 2
+            },
+            {
+                q: "hooke's law relates force to:",
+                options: ["mass × acceleration", "spring stiffness × extension", "pressure × area", "torque × angle"],
+                answer: 1
+            },
+            {
+                q: "the reynolds number is a ratio of:",
+                options: ["inertial to viscous forces", "stress to strain", "kinetic to potential energy", "length to diameter"],
+                answer: 0
+            }
+        ],
+        intermediate: [{
+                q: "energy drift in a dynamics simulation often signals:",
+                options: ["perfect conservation", "a numerical issue in integration or contact treatment", "too large a safety factor", "incorrect young's modulus"],
+                answer: 1
+            },
+            {
+                q: "in a base-excitation problem the input is typically:",
+                options: ["an applied force on the mass", "a prescribed motion of the support", "a temperature field", "a random material property"],
+                answer: 1
+            },
+            {
+                q: "resonance occurs when a driving frequency approaches:",
+                options: ["zero", "a natural frequency of the system", "the nyquist frequency only", "machine precision"],
+                answer: 1
+            },
+            {
+                q: "lagrange multipliers appear when:",
+                options: ["you minimize an unconstrained objective", "you enforce constraints in optimization or dynamics", "you compute a simple average", "you render a shader"],
+                answer: 1
+            }
+        ],
+        advanced: [{
+                q: "the open-loop eigenvalues of an inverted pendulum linearized about upright typically include:",
+                options: ["only stable left-half-plane poles", "at least one unstable (positive real part) pole", "only pure imaginary poles", "no eigenvalues"],
+                answer: 1
+            },
+            {
+                q: "velocity-level contact constraints are preferred over pure position-level corrections because they:",
+                options: ["are easier to code and always add energy", "better respect impact maps and energy consistency", "remove the need for a coefficient of restitution", "only work for soft bodies"],
+                answer: 1
+            }
+        ]
+    },
 
-  controls: {
-    foundational: [
-      { q: "a pid controller has three terms. the 'i' stands for:", options: ["inertia", "integral", "impulse", "isotropic"], answer: 1 },
-      { q: "natural frequency is the frequency at which a system:", options: ["fails", "oscillates freely after disturbance", "reaches steady state under force", "dissipates all energy"], answer: 1 }
-    ],
-    intermediate: [
-      { q: "settling time in a step response is the time to:", options: ["reach the first peak", "enter and stay within a band around the final value", "leave the initial condition", "zero the derivative gain"], answer: 1 },
-      { q: "integral windup occurs when:", options: ["the proportional gain is too low", "the integral term keeps accumulating while the actuator is saturated", "derivative action is zero", "the sampling rate is infinite"], answer: 1 },
-      { q: "in lqr the cost function balances:", options: ["only control effort", "state error and control effort via weighting matrices q and r", "mesh size and time step", "shader precision and frame rate"], answer: 1 }
-    ],
-    advanced: [
-      { q: "the open-loop eigenvalues of an inverted pendulum linearized about upright typically include:", options: ["only stable left-half-plane poles", "at least one unstable (positive real part) pole", "only pure imaginary poles", "no eigenvalues"], answer: 1 },
-      { q: "observability is the property that:", options: ["the system can be driven to any state", "the full internal state can be reconstructed from outputs over time", "all poles are stable", "the controller has zero error"], answer: 1 }
-    ]
-  },
+    controls: {
+        foundational: [{
+                q: "a pid controller has three terms. the 'i' stands for:",
+                options: ["inertia", "integral", "impulse", "isotropic"],
+                answer: 1
+            },
+            {
+                q: "natural frequency is the frequency at which a system:",
+                options: ["fails", "oscillates freely after disturbance", "reaches steady state under force", "dissipates all energy"],
+                answer: 1
+            }
+        ],
+        intermediate: [{
+                q: "settling time in a step response is the time to:",
+                options: ["reach the first peak", "enter and stay within a band around the final value", "leave the initial condition", "zero the derivative gain"],
+                answer: 1
+            },
+            {
+                q: "integral windup occurs when:",
+                options: ["the proportional gain is too low", "the integral term keeps accumulating while the actuator is saturated", "derivative action is zero", "the sampling rate is infinite"],
+                answer: 1
+            },
+            {
+                q: "in lqr the cost function balances:",
+                options: ["only control effort", "state error and control effort via weighting matrices q and r", "mesh size and time step", "shader precision and frame rate"],
+                answer: 1
+            }
+        ],
+        advanced: [{
+                q: "the open-loop eigenvalues of an inverted pendulum linearized about upright typically include:",
+                options: ["only stable left-half-plane poles", "at least one unstable (positive real part) pole", "only pure imaginary poles", "no eigenvalues"],
+                answer: 1
+            },
+            {
+                q: "observability is the property that:",
+                options: ["the system can be driven to any state", "the full internal state can be reconstructed from outputs over time", "all poles are stable", "the controller has zero error"],
+                answer: 1
+            }
+        ]
+    },
 
-  numerics: {
-    foundational: [
-      { q: "a sparse matrix is one where:", options: ["most entries are zero", "all entries are equal", "the matrix is singular", "rows sum to one"], answer: 0 },
-      { q: "in javascript, an arraybuffer is primarily used for:", options: ["storing strings", "raw binary data", "css styles", "dom nodes"], answer: 1 },
-      { q: "a web worker runs code:", options: ["on the main ui thread only", "in a separate background thread", "only on the gpu", "only during page load"], answer: 1 },
-      { q: "csr format is commonly used for:", options: ["image compression", "sparse matrix storage", "audio encoding", "json parsing"], answer: 1 },
-      { q: "a unit test typically checks:", options: ["the whole application end-to-end", "one small piece of code in isolation", "network latency", "ui color contrast"], answer: 1 }
-    ],
-    intermediate: [
-      { q: "csr (compressed sparse row) stores:", options: ["only the diagonal", "values, column indices, and row pointers", "a full dense copy", "only upper triangular entries"], answer: 1 },
-      { q: "the condition number of a matrix roughly measures:", options: ["its sparsity", "sensitivity of the solution to perturbations", "the number of nonzeros", "its rank only"], answer: 1 },
-      { q: "a transferable object in the browser (e.g. arraybuffer) allows:", options: ["copying data twice", "moving ownership between threads without copying", "only string messages", "gpu texture upload only"], answer: 1 },
-      { q: "the frobenius norm of a matrix is:", options: ["the largest singular value only", "sqrt of the sum of squared entries", "the determinant", "the trace"], answer: 1 }
-    ],
-    advanced: [
-      { q: "a krylov subspace is generated by:", options: ["random sampling only", "repeated matrix-vector products with a starting vector", "svd of the full matrix", "finite-difference stencils"], answer: 1 },
-      { q: "preconditioning an iterative solver aims to:", options: ["increase the condition number", "cluster eigenvalues so the solver converges in fewer iterations", "make the matrix dense", "eliminate the residual entirely in one step always"], answer: 1 },
-      { q: "a transferable arraybuffer sent via postmessage:", options: ["is copied and remains usable on both sides", "is neutered on the sending side and owned by the receiver", "can only contain integers", "requires webgl"], answer: 1 },
-      { q: "the nyquist rate for a band-limited signal of bandwidth b is:", options: ["b samples/s", "2b samples/s", "b/2 samples/s", "4b samples/s"], answer: 1 },
-      { q: "in a constrained optimization problem the stationarity condition involving ∇f = λ∇g is associated with:", options: ["unconstrained gradient descent", "lagrange multipliers", "pure random search", "mesh smoothing only"], answer: 1 }
-    ]
-  }
+    numerics: {
+        foundational: [{
+                q: "a sparse matrix is one where:",
+                options: ["most entries are zero", "all entries are equal", "the matrix is singular", "rows sum to one"],
+                answer: 0
+            },
+            {
+                q: "in javascript, an arraybuffer is primarily used for:",
+                options: ["storing strings", "raw binary data", "css styles", "dom nodes"],
+                answer: 1
+            },
+            {
+                q: "a web worker runs code:",
+                options: ["on the main ui thread only", "in a separate background thread", "only on the gpu", "only during page load"],
+                answer: 1
+            },
+            {
+                q: "csr format is commonly used for:",
+                options: ["image compression", "sparse matrix storage", "audio encoding", "json parsing"],
+                answer: 1
+            },
+            {
+                q: "a unit test typically checks:",
+                options: ["the whole application end-to-end", "one small piece of code in isolation", "network latency", "ui color contrast"],
+                answer: 1
+            }
+        ],
+        intermediate: [{
+                q: "csr (compressed sparse row) stores:",
+                options: ["only the diagonal", "values, column indices, and row pointers", "a full dense copy", "only upper triangular entries"],
+                answer: 1
+            },
+            {
+                q: "the condition number of a matrix roughly measures:",
+                options: ["its sparsity", "sensitivity of the solution to perturbations", "the number of nonzeros", "its rank only"],
+                answer: 1
+            },
+            {
+                q: "a transferable object in the browser (e.g. arraybuffer) allows:",
+                options: ["copying data twice", "moving ownership between threads without copying", "only string messages", "gpu texture upload only"],
+                answer: 1
+            },
+            {
+                q: "the frobenius norm of a matrix is:",
+                options: ["the largest singular value only", "sqrt of the sum of squared entries", "the determinant", "the trace"],
+                answer: 1
+            }
+        ],
+        advanced: [{
+                q: "a krylov subspace is generated by:",
+                options: ["random sampling only", "repeated matrix-vector products with a starting vector", "svd of the full matrix", "finite-difference stencils"],
+                answer: 1
+            },
+            {
+                q: "preconditioning an iterative solver aims to:",
+                options: ["increase the condition number", "cluster eigenvalues so the solver converges in fewer iterations", "make the matrix dense", "eliminate the residual entirely in one step always"],
+                answer: 1
+            },
+            {
+                q: "a transferable arraybuffer sent via postmessage:",
+                options: ["is copied and remains usable on both sides", "is neutered on the sending side and owned by the receiver", "can only contain integers", "requires webgl"],
+                answer: 1
+            },
+            {
+                q: "the nyquist rate for a band-limited signal of bandwidth b is:",
+                options: ["b samples/s", "2b samples/s", "b/2 samples/s", "4b samples/s"],
+                answer: 1
+            },
+            {
+                q: "in a constrained optimization problem the stationarity condition involving ∇f = λ∇g is associated with:",
+                options: ["unconstrained gradient descent", "lagrange multipliers", "pure random search", "mesh smoothing only"],
+                answer: 1
+            }
+        ]
+    }
 };
 
 class TriviaController {
-  constructor() {
-    this.topic = "all";
-    this.level = "foundational";
-    this.count = 10;
-    this.queue = [];
-    this.index = 0;
-    this.score = 0;
-    this.answered = false;
-    this.historyKey = "nabil-trivia-scores";
-    this.popupShowAll = false;
-    this.cacheDom();
-    this.bindEvents();
-    this.renderTopics();
-    this.showSetup();
-  }
+    constructor() {
+        this.topic = "all";
+        this.level = "foundational";
+        this.count = 10;
+        this.queue = [];
+        this.index = 0;
+        this.score = 0;
+        this.answered = false;
+        this.historyKey = "nabil-trivia-scores";
+        this.popupShowAll = false;
+        this.cacheDom();
+        this.bindEvents();
+        this.renderTopics();
+        this.showSetup();
+    }
 
-  cacheDom() {
-    this.setupEl = document.getElementById("trivia-setup");
-    this.quizEl = document.getElementById("trivia-quiz");
-    this.resultsEl = document.getElementById("trivia-results");
-    this.topicRow = document.getElementById("trivia-topic-row");
-    this.levelRow = document.getElementById("trivia-level-row");
-    this.slider = document.getElementById("trivia-count-slider");
-    this.countValue = document.getElementById("trivia-count-value");
-    this.startBtn = document.getElementById("trivia-start-btn");
-    this.progressFill = document.getElementById("trivia-progress-fill");
-    this.qCounter = document.getElementById("trivia-q-counter");
-    this.scoreLive = document.getElementById("trivia-score-live");
-    this.questionText = document.getElementById("trivia-question-text");
-    this.optionsEl = document.getElementById("trivia-options");
-    this.feedbackEl = document.getElementById("trivia-feedback");
-    this.feedbackText = document.getElementById("trivia-feedback-text");
-    this.nextBtn = document.getElementById("trivia-next-btn");
-    this.resultsIcon = document.getElementById("trivia-results-icon");
-    this.resultsTitle = document.getElementById("trivia-results-title");
-    this.resultsScore = document.getElementById("trivia-results-score");
-    this.resultsPct = document.getElementById("trivia-results-pct");
-    this.resultsMsg = document.getElementById("trivia-results-msg");
-    this.retryBtn = document.getElementById("trivia-retry-btn");
-    this.homeBtn = document.getElementById("trivia-home-btn");
-    this.pastWrap = document.getElementById("trivia-past-wrap");
-    this.pastList = document.getElementById("trivia-past-list");
-    this.pastOpenBtn = document.getElementById("trivia-past-open-btn");
-    this.popup = document.getElementById("trivia-scores-popup");
-    this.popupBody = document.getElementById("trivia-scores-popup-body");
-    this.popupClose = document.getElementById("trivia-scores-popup-close");
-  }
+    cacheDom() {
+        this.setupEl = document.getElementById("trivia-setup");
+        this.quizEl = document.getElementById("trivia-quiz");
+        this.resultsEl = document.getElementById("trivia-results");
+        this.topicRow = document.getElementById("trivia-topic-row");
+        this.levelRow = document.getElementById("trivia-level-row");
+        this.slider = document.getElementById("trivia-count-slider");
+        this.countValue = document.getElementById("trivia-count-value");
+        this.startBtn = document.getElementById("trivia-start-btn");
+        this.progressFill = document.getElementById("trivia-progress-fill");
+        this.qCounter = document.getElementById("trivia-q-counter");
+        this.scoreLive = document.getElementById("trivia-score-live");
+        this.questionText = document.getElementById("trivia-question-text");
+        this.optionsEl = document.getElementById("trivia-options");
+        this.feedbackEl = document.getElementById("trivia-feedback");
+        this.feedbackText = document.getElementById("trivia-feedback-text");
+        this.nextBtn = document.getElementById("trivia-next-btn");
+        this.resultsIcon = document.getElementById("trivia-results-icon");
+        this.resultsTitle = document.getElementById("trivia-results-title");
+        this.resultsScore = document.getElementById("trivia-results-score");
+        this.resultsPct = document.getElementById("trivia-results-pct");
+        this.resultsMsg = document.getElementById("trivia-results-msg");
+        this.retryBtn = document.getElementById("trivia-retry-btn");
+        this.homeBtn = document.getElementById("trivia-home-btn");
+        this.pastWrap = document.getElementById("trivia-past-wrap");
+        this.pastList = document.getElementById("trivia-past-list");
+        this.pastOpenBtn = document.getElementById("trivia-past-open-btn");
+        this.popup = document.getElementById("trivia-scores-popup");
+        this.popupBody = document.getElementById("trivia-scores-popup-body");
+        this.popupClose = document.getElementById("trivia-scores-popup-close");
+    }
 
-  renderTopics() {
-    if (!this.topicRow) return;
-    this.topicRow.innerHTML = "";
-    Object.values(TRIVIA_TOPICS).forEach(t => {
-      const btn = document.createElement("button");
-      btn.className = "trivia-topic-btn" + (t.id === this.topic ? " active" : "");
-      btn.dataset.topic = t.id;
-      btn.title = t.desc;
-      btn.innerHTML = `
+    renderTopics() {
+        if (!this.topicRow) return;
+        this.topicRow.innerHTML = "";
+        Object.values(TRIVIA_TOPICS).forEach(t => {
+            const btn = document.createElement("button");
+            btn.className = "trivia-topic-btn" + (t.id === this.topic ? " active" : "");
+            btn.dataset.topic = t.id;
+            btn.title = t.desc;
+            btn.innerHTML = `
         <i class="${t.icon}"></i>
         <span class="topic-name">${t.label}</span>
       `;
-      btn.addEventListener("click", () => {
-        this.topicRow.querySelectorAll(".trivia-topic-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        this.topic = t.id;
-      });
-      this.topicRow.appendChild(btn);
-    });
-  }
-
-  bindEvents() {
-    if (this.levelRow) {
-      this.levelRow.querySelectorAll(".trivia-level-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          this.levelRow.querySelectorAll(".trivia-level-btn").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          this.level = btn.dataset.level;
+            btn.addEventListener("click", () => {
+                this.topicRow.querySelectorAll(".trivia-topic-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                this.topic = t.id;
+            });
+            this.topicRow.appendChild(btn);
         });
-      });
     }
 
-    if (this.slider) {
-      this.slider.addEventListener("input", () => {
-        this.count = parseInt(this.slider.value, 10);
-        if (this.countValue) this.countValue.textContent = this.count;
-      });
+    bindEvents() {
+        if (this.levelRow) {
+            this.levelRow.querySelectorAll(".trivia-level-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    this.levelRow.querySelectorAll(".trivia-level-btn").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    this.level = btn.dataset.level;
+                });
+            });
+        }
+
+        if (this.slider) {
+            this.slider.addEventListener("input", () => {
+                this.count = parseInt(this.slider.value, 10);
+                if (this.countValue) this.countValue.textContent = this.count;
+            });
+        }
+
+        if (this.startBtn) this.startBtn.addEventListener("click", () => this.startQuiz());
+        if (this.nextBtn) this.nextBtn.addEventListener("click", () => this.nextQuestion());
+        if (this.retryBtn) this.retryBtn.addEventListener("click", () => this.startQuiz());
+        if (this.homeBtn) this.homeBtn.addEventListener("click", () => this.showSetup());
+
+        if (this.pastOpenBtn) {
+            this.pastOpenBtn.addEventListener("click", () => this.openScoresPopup(false));
+        }
+        if (this.popupClose) {
+            this.popupClose.addEventListener("click", () => this.closeScoresPopup());
+        }
+        if (this.popup) {
+            this.popup.addEventListener("click", (e) => {
+                if (e.target === this.popup) this.closeScoresPopup();
+            });
+        }
     }
 
-    if (this.startBtn) this.startBtn.addEventListener("click", () => this.startQuiz());
-    if (this.nextBtn) this.nextBtn.addEventListener("click", () => this.nextQuestion());
-    if (this.retryBtn) this.retryBtn.addEventListener("click", () => this.startQuiz());
-    if (this.homeBtn) this.homeBtn.addEventListener("click", () => this.showSetup());
-
-    if (this.pastOpenBtn) {
-      this.pastOpenBtn.addEventListener("click", () => this.openScoresPopup(false));
-    }
-    if (this.popupClose) {
-      this.popupClose.addEventListener("click", () => this.closeScoresPopup());
-    }
-    if (this.popup) {
-      this.popup.addEventListener("click", (e) => {
-        if (e.target === this.popup) this.closeScoresPopup();
-      });
-    }
-  }
-
-  showScreen(name) {
-    if (this.setupEl) this.setupEl.classList.toggle("hidden", name !== "setup");
-    if (this.quizEl) this.quizEl.classList.toggle("hidden", name !== "quiz");
-    if (this.resultsEl) this.resultsEl.classList.toggle("hidden", name !== "results");
-  }
-
-  showSetup() {
-    this.queue = [];
-    this.index = 0;
-    this.score = 0;
-    this.answered = false;
-    if (this.feedbackEl) this.feedbackEl.classList.add("hidden");
-    if (this.progressFill) this.progressFill.style.width = "0%";
-    this.showScreen("setup");
-    this.renderPastPreview();
-  }
-
-  getHistory() {
-    try {
-      const raw = localStorage.getItem(this.historyKey);
-      const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
-  }
-
-  saveHistory(entry) {
-    const list = this.getHistory();
-    list.unshift(entry);
-    const trimmed = list.slice(0, 50);
-    try {
-      localStorage.setItem(this.historyKey, JSON.stringify(trimmed));
-    } catch (e) {
-      console.warn("could not save trivia score", e);
-    }
-  }
-
-  formatWhen(iso) {
-    try {
-      const d = new Date(iso);
-      const date = d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
-      const time = d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
-      return { date, time };
-    } catch {
-      return { date: "—", time: "" };
-    }
-  }
-
-  renderPastPreview() {
-    const history = this.getHistory();
-    if (!this.pastWrap || !this.pastList) return;
-
-    if (!history.length) {
-      this.pastWrap.style.display = "none";
-      this.pastList.innerHTML = "";
-      return;
+    showScreen(name) {
+        if (this.setupEl) this.setupEl.classList.toggle("hidden", name !== "setup");
+        if (this.quizEl) this.quizEl.classList.toggle("hidden", name !== "quiz");
+        if (this.resultsEl) this.resultsEl.classList.toggle("hidden", name !== "results");
     }
 
-    this.pastWrap.style.display = "";
-    const preview = history.slice(0, 3);
-    this.pastList.innerHTML = preview.map(h => {
-      const { date, time } = this.formatWhen(h.at);
-      const topicLabel = (TRIVIA_TOPICS[h.topic] && TRIVIA_TOPICS[h.topic].label) || h.topic || "all";
-      return `
+    showSetup() {
+        this.queue = [];
+        this.index = 0;
+        this.score = 0;
+        this.answered = false;
+        if (this.feedbackEl) this.feedbackEl.classList.add("hidden");
+        if (this.progressFill) this.progressFill.style.width = "0%";
+        this.showScreen("setup");
+        this.renderPastPreview();
+    }
+
+    getHistory() {
+        try {
+            const raw = localStorage.getItem(this.historyKey);
+            const parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+        } catch {
+            return [];
+        }
+    }
+
+    saveHistory(entry) {
+        const list = this.getHistory();
+        list.unshift(entry);
+        const trimmed = list.slice(0, 50);
+        try {
+            localStorage.setItem(this.historyKey, JSON.stringify(trimmed));
+        } catch (e) {
+            console.warn("could not save trivia score", e);
+        }
+    }
+
+    formatWhen(iso) {
+        try {
+            const d = new Date(iso);
+            const date = d.toLocaleDateString(undefined, {
+                year: "numeric",
+                month: "short",
+                day: "numeric"
+            });
+            const time = d.toLocaleTimeString(undefined, {
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+            return {
+                date,
+                time
+            };
+        } catch {
+            return {
+                date: "—",
+                time: ""
+            };
+        }
+    }
+
+    renderPastPreview() {
+        const history = this.getHistory();
+        if (!this.pastWrap || !this.pastList) return;
+
+        if (!history.length) {
+            this.pastWrap.style.display = "none";
+            this.pastList.innerHTML = "";
+            return;
+        }
+
+        this.pastWrap.style.display = "";
+        const preview = history.slice(0, 3);
+        this.pastList.innerHTML = preview.map(h => {
+            const {
+                date,
+                time
+            } = this.formatWhen(h.at);
+            const topicLabel = (TRIVIA_TOPICS[h.topic] && TRIVIA_TOPICS[h.topic].label) || h.topic || "all";
+            return `
         <div class="trivia-past-row">
           <div class="trivia-past-main">
             <span class="trivia-past-score">${h.score} / ${h.total} · ${h.pct}%</span>
             <span class="trivia-past-meta">${topicLabel} · ${h.level} · ${date} ${time}</span>
           </div>
         </div>`;
-    }).join("");
-  }
+        }).join("");
+    }
 
-  openScoresPopup(showAll) {
-    this.popupShowAll = !!showAll;
-    if (!this.popup || !this.popupBody) return;
-    const history = this.getHistory();
+    openScoresPopup(showAll) {
+        this.popupShowAll = !!showAll;
+        if (!this.popup || !this.popupBody) return;
+        const history = this.getHistory();
 
-    if (!history.length) {
-      this.popupBody.innerHTML = `<div class="trivia-scores-popup-empty">no quizzes taken yet</div>`;
-    } else {
-      const limit = this.popupShowAll ? history.length : Math.min(4, history.length);
-      const slice = history.slice(0, limit);
-      let html = slice.map(h => {
-        const { date, time } = this.formatWhen(h.at);
-        const topicLabel = (TRIVIA_TOPICS[h.topic] && TRIVIA_TOPICS[h.topic].label) || h.topic || "all";
-        return `
+        if (!history.length) {
+            this.popupBody.innerHTML = `<div class="trivia-scores-popup-empty">no quizzes taken yet</div>`;
+        } else {
+            const limit = this.popupShowAll ? history.length : Math.min(4, history.length);
+            const slice = history.slice(0, limit);
+            let html = slice.map(h => {
+                const {
+                    date,
+                    time
+                } = this.formatWhen(h.at);
+                const topicLabel = (TRIVIA_TOPICS[h.topic] && TRIVIA_TOPICS[h.topic].label) || h.topic || "all";
+                return `
           <div class="trivia-score-entry">
             <div class="trivia-score-entry-top">
               <span class="trivia-score-entry-score">${h.score} / ${h.total}</span>
@@ -2427,177 +2696,186 @@ class TriviaController {
             </div>
             <div class="trivia-score-entry-meta">${topicLabel} · ${h.level} · ${h.count} questions<br>${date} · ${time}</div>
           </div>`;
-      }).join("");
+            }).join("");
 
-      if (!this.popupShowAll && history.length > 4) {
-        html += `<button type="button" class="trivia-scores-view-all" id="trivia-scores-view-all">view all (${history.length})</button>`;
-      }
-      this.popupBody.innerHTML = html;
+            if (!this.popupShowAll && history.length > 4) {
+                html += `<button type="button" class="trivia-scores-view-all" id="trivia-scores-view-all">view all (${history.length})</button>`;
+            }
+            this.popupBody.innerHTML = html;
 
-      const viewAll = document.getElementById("trivia-scores-view-all");
-      if (viewAll) {
-        viewAll.addEventListener("click", () => this.openScoresPopup(true));
-      }
+            const viewAll = document.getElementById("trivia-scores-view-all");
+            if (viewAll) {
+                viewAll.addEventListener("click", () => this.openScoresPopup(true));
+            }
+        }
+
+        this.popup.classList.add("open");
     }
 
-    this.popup.classList.add("open");
-  }
-
-  closeScoresPopup() {
-    if (this.popup) this.popup.classList.remove("open");
-    this.popupShowAll = false;
-  }
-
-  shuffle(arr) {
-    const a = arr.slice();
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }
-
-  buildPool() {
-    const level = this.level || "foundational";
-    if (this.topic === "all") {
-      let pool = [];
-      Object.keys(TRIVIA_QUESTIONS).forEach(tid => {
-        const levelPool = (TRIVIA_QUESTIONS[tid] && TRIVIA_QUESTIONS[tid][level]) || [];
-        pool = pool.concat(levelPool);
-      });
-      // dedupe by question text
-      const seen = new Set();
-      pool = pool.filter(q => {
-        if (seen.has(q.q)) return false;
-        seen.add(q.q);
-        return true;
-      });
-      return pool;
-    }
-    const topicData = TRIVIA_QUESTIONS[this.topic];
-    if (!topicData) return TRIVIA_QUESTIONS.fea.foundational || [];
-    return (topicData[level] || topicData.foundational || []).slice();
-  }
-
-  startQuiz() {
-    const pool = this.buildPool();
-    const n = Math.min(this.count, pool.length);
-    if (n === 0) {
-      alert("no questions available for this topic + difficulty combination yet.");
-      return;
-    }
-    this.queue = this.shuffle(pool).slice(0, n);
-    this.index = 0;
-    this.score = 0;
-    this.answered = false;
-    this.closeScoresPopup();
-    this.showScreen("quiz");
-    this.renderQuestion();
-  }
-
-  renderQuestion() {
-    const item = this.queue[this.index];
-    if (!item) return this.finishQuiz();
-
-    this.answered = false;
-    if (this.feedbackEl) this.feedbackEl.classList.add("hidden");
-    if (this.questionText) this.questionText.textContent = item.q;
-    if (this.qCounter) this.qCounter.textContent = `question ${this.index + 1} / ${this.queue.length}`;
-    if (this.scoreLive) this.scoreLive.textContent = `score: ${this.score}`;
-    if (this.progressFill) {
-      this.progressFill.style.width = `${(this.index / this.queue.length) * 100}%`;
+    closeScoresPopup() {
+        if (this.popup) this.popup.classList.remove("open");
+        this.popupShowAll = false;
     }
 
-    if (this.optionsEl) {
-      this.optionsEl.innerHTML = "";
-      item.options.forEach((opt, i) => {
-        const btn = document.createElement("button");
-        btn.className = "trivia-option-btn";
-        btn.textContent = opt;
-        btn.addEventListener("click", () => this.selectAnswer(i));
-        this.optionsEl.appendChild(btn);
-      });
+    shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
     }
-  }
 
-  selectAnswer(choice) {
-    if (this.answered) return;
-    this.answered = true;
-    const item = this.queue[this.index];
-    const correct = choice === item.answer;
-
-    const buttons = this.optionsEl.querySelectorAll(".trivia-option-btn");
-    buttons.forEach((b, i) => {
-      b.disabled = true;
-      if (i === item.answer) b.classList.add("correct");
-      else if (i === choice && !correct) b.classList.add("wrong");
-    });
-
-    if (correct) this.score += 1;
-
-    if (this.feedbackText) {
-      this.feedbackText.textContent = correct
-        ? "correct — nice."
-        : `not quite. the answer is “${item.options[item.answer]}”.`;
-      this.feedbackText.className = correct ? "feedback-correct" : "feedback-wrong";
+    buildPool() {
+        const level = this.level || "foundational";
+        if (this.topic === "all") {
+            let pool = [];
+            Object.keys(TRIVIA_QUESTIONS).forEach(tid => {
+                const levelPool = (TRIVIA_QUESTIONS[tid] && TRIVIA_QUESTIONS[tid][level]) || [];
+                pool = pool.concat(levelPool);
+            });
+            // dedupe by question text
+            const seen = new Set();
+            pool = pool.filter(q => {
+                if (seen.has(q.q)) return false;
+                seen.add(q.q);
+                return true;
+            });
+            return pool;
+        }
+        const topicData = TRIVIA_QUESTIONS[this.topic];
+        if (!topicData) return TRIVIA_QUESTIONS.fea.foundational || [];
+        return (topicData[level] || topicData.foundational || []).slice();
     }
-    if (this.scoreLive) this.scoreLive.textContent = `score: ${this.score}`;
-    if (this.feedbackEl) this.feedbackEl.classList.remove("hidden");
 
-    if (this.nextBtn) {
-      this.nextBtn.innerHTML = this.index + 1 >= this.queue.length
-        ? `see results <i class="fa-solid fa-flag-checkered"></i>`
-        : `next <i class="fa-solid fa-arrow-right"></i>`;
+    startQuiz() {
+        const pool = this.buildPool();
+        const n = Math.min(this.count, pool.length);
+        if (n === 0) {
+            alert("no questions available for this topic + difficulty combination yet.");
+            return;
+        }
+        this.queue = this.shuffle(pool).slice(0, n);
+        this.index = 0;
+        this.score = 0;
+        this.answered = false;
+        this.closeScoresPopup();
+        this.showScreen("quiz");
+        this.renderQuestion();
     }
-  }
 
-  nextQuestion() {
-    this.index += 1;
-    if (this.index >= this.queue.length) this.finishQuiz();
-    else this.renderQuestion();
-  }
+    renderQuestion() {
+        const item = this.queue[this.index];
+        if (!item) return this.finishQuiz();
 
-  finishQuiz() {
-    const total = this.queue.length || 1;
-    const pct = Math.round((this.score / total) * 100);
+        this.answered = false;
+        if (this.feedbackEl) this.feedbackEl.classList.add("hidden");
+        if (this.questionText) this.questionText.textContent = item.q;
+        if (this.qCounter) this.qCounter.textContent = `question ${this.index + 1} / ${this.queue.length}`;
+        if (this.scoreLive) this.scoreLive.textContent = `score: ${this.score}`;
+        if (this.progressFill) {
+            this.progressFill.style.width = `${(this.index / this.queue.length) * 100}%`;
+        }
 
-    this.saveHistory({
-      at: new Date().toISOString(),
-      topic: this.topic,
-      level: this.level,
-      count: total,
-      score: this.score,
-      total,
-      pct
-    });
+        if (this.optionsEl) {
+            this.optionsEl.innerHTML = "";
+            item.options.forEach((opt, i) => {
+                const btn = document.createElement("button");
+                btn.className = "trivia-option-btn";
+                btn.textContent = opt;
+                btn.addEventListener("click", () => this.selectAnswer(i));
+                this.optionsEl.appendChild(btn);
+            });
+        }
+    }
 
-    this.showResults(pct, total);
-  }
+    selectAnswer(choice) {
+        if (this.answered) return;
+        this.answered = true;
+        const item = this.queue[this.index];
+        const correct = choice === item.answer;
 
-  showResults(pct, total) {
-    this.showScreen("results");
-    if (this.progressFill) this.progressFill.style.width = "100%";
-    if (this.resultsScore) this.resultsScore.textContent = `${this.score} / ${total}`;
-    if (this.resultsPct) this.resultsPct.textContent = `${pct}%`;
+        const buttons = this.optionsEl.querySelectorAll(".trivia-option-btn");
+        buttons.forEach((b, i) => {
+            b.disabled = true;
+            if (i === item.answer) b.classList.add("correct");
+            else if (i === choice && !correct) b.classList.add("wrong");
+        });
 
-    let msg = "";
-    let icon = "✓";
-    if (pct >= 90) { msg = "excellent — you really know this material."; icon = "◈"; }
-    else if (pct >= 70) { msg = "solid work. a few edges still to sharpen."; icon = "◆"; }
-    else if (pct >= 50) { msg = "decent foundation. review the misses and try again."; icon = "◇"; }
-    else { msg = "rough pass. dig into the glossary and come back."; icon = "○"; }
+        if (correct) this.score += 1;
 
-    if (this.resultsIcon) this.resultsIcon.textContent = icon;
-    if (this.resultsMsg) this.resultsMsg.textContent = msg;
-    if (this.resultsTitle) this.resultsTitle.textContent = "quiz complete";
-  }
+        if (this.feedbackText) {
+            this.feedbackText.textContent = correct ?
+                "correct — nice." :
+                `not quite. the answer is “${item.options[item.answer]}”.`;
+            this.feedbackText.className = correct ? "feedback-correct" : "feedback-wrong";
+        }
+        if (this.scoreLive) this.scoreLive.textContent = `score: ${this.score}`;
+        if (this.feedbackEl) this.feedbackEl.classList.remove("hidden");
+
+        if (this.nextBtn) {
+            this.nextBtn.innerHTML = this.index + 1 >= this.queue.length ?
+                `see results <i class="fa-solid fa-flag-checkered"></i>` :
+                `next <i class="fa-solid fa-arrow-right"></i>`;
+        }
+    }
+
+    nextQuestion() {
+        this.index += 1;
+        if (this.index >= this.queue.length) this.finishQuiz();
+        else this.renderQuestion();
+    }
+
+    finishQuiz() {
+        const total = this.queue.length || 1;
+        const pct = Math.round((this.score / total) * 100);
+
+        this.saveHistory({
+            at: new Date().toISOString(),
+            topic: this.topic,
+            level: this.level,
+            count: total,
+            score: this.score,
+            total,
+            pct
+        });
+
+        this.showResults(pct, total);
+    }
+
+    showResults(pct, total) {
+        this.showScreen("results");
+        if (this.progressFill) this.progressFill.style.width = "100%";
+        if (this.resultsScore) this.resultsScore.textContent = `${this.score} / ${total}`;
+        if (this.resultsPct) this.resultsPct.textContent = `${pct}%`;
+
+        let msg = "";
+        let icon = "✓";
+        if (pct >= 90) {
+            msg = "excellent — you really know this material.";
+            icon = "◈";
+        } else if (pct >= 70) {
+            msg = "solid work. a few edges still to sharpen.";
+            icon = "◆";
+        } else if (pct >= 50) {
+            msg = "decent foundation. review the misses and try again.";
+            icon = "◇";
+        } else {
+            msg = "rough pass. dig into the glossary and come back.";
+            icon = "○";
+        }
+
+        if (this.resultsIcon) this.resultsIcon.textContent = icon;
+        if (this.resultsMsg) this.resultsMsg.textContent = msg;
+        if (this.resultsTitle) this.resultsTitle.textContent = "quiz complete";
+    }
 }
 
-window.initTrivia = function () {
-  if (!window._triviaController) {
-    window._triviaController = new TriviaController();
-  } else {
-    // always reset to setup when the page is opened again
-    window._triviaController.showSetup();
-  }
+window.initTrivia = function() {
+    if (!window._triviaController) {
+        window._triviaController = new TriviaController();
+    } else {
+        // always reset to setup when the page is opened again
+        window._triviaController.showSetup();
+    }
 };
