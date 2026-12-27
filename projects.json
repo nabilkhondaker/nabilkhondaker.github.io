@@ -44,7 +44,7 @@
     "challenges": "the biggest ones were hardware-related: the cheap overhead camera introduced noticeable lag, so the predicted trajectory was always slightly behind reality. the ball would sometimes lose energy on wall bounces or get stuck in the middle despite the table tilt. gain tuning was also brutal—too much proportional gain and it overshot wildly, too much derivative and it became too stiff to hit fast balls. coordinating with the group on mechanical design while owning most of the software was another balancing act."
   },
   {
-    "title": "computational mechanics engine <i class='devicon-cplusplus-plain'></i>",
+    "title": "computational mech engine <i class='devicon-cplusplus-plain'></i>",
     "tag": "c++20 research fea / continuum-mechanics suite - september 25, 2026",
     "description": "a modular finite-element and continuum-mechanics framework covering mesh generation, constitutive models, assembly, linear and nonlinear solvers, stress recovery, and verification-oriented engineering reports",
     "techSpecs": "c++20 fea core with eigen: quad4 elements, linear elasticity, neo-hookean, simplified j2 plasticity, newton–raphson, and sparse ldlt solves. structured meshes only — research/education, not commercial fea.",
