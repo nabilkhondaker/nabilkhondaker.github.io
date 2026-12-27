@@ -6,18 +6,72 @@ document.addEventListener("DOMContentLoaded", () => {
     initToolbox();
 });
 
-const toolsData = [
-    { id: "beam", title: "beam calculator", icon: "fa-solid fa-ruler-horizontal", desc: "computes max deflection and bending moment for simple beams" },
-    { id: "stress", title: "stress/strain & Hooke's", icon: "fa-solid fa-compress", desc: "material behavior, true vs engineering stress, and elastic moduli" },
-    { id: "mohr", title: "Mohr's circle", icon: "fa-solid fa-circle-notch", desc: "planar stress transformation, principal stresses, and max shear" },
-    { id: "matrix", title: "matrix operations", icon: "fa-solid fa-table-cells", desc: "determinate and inverse for 2x2 matrices" },
-    { id: "units", title: "unit conversion", icon: "fa-solid fa-scale-balanced", desc: "engineering specific conversions (lbf/N, psi/MPa, hp/kW)" },
-    { id: "kinematics", title: "2R planar kinematics", icon: "fa-solid fa-robot", desc: "inverse kinematics for a 2D robotic arm to reach target coordinates" },
-    { id: "pid", title: "PID tuning (ZN)", icon: "fa-solid fa-sliders", desc: "Ziegler-Nichols heuristic tuner based on ultimate gain and period" },
-    { id: "vibration", title: "vibration modes", icon: "fa-solid fa-wave-square", desc: "1DOF mass-spring-damper natural frequencies and damping ratios" },
-    { id: "reynolds", title: "Reynolds number", icon: "fa-solid fa-water", desc: "fluid flow regimes based on density, velocity, length, and viscosity" },
-    { id: "fea", title: "FEA preprocessor", icon: "fa-solid fa-vector-square", desc: "1D bar element local stiffness matrix generator" },
-    { id: "topology", title: "SIMP topology opt", icon: "fa-solid fa-bezier-curve", desc: "explore volume fraction and penalization impacts on density" }
+const toolsData = [{
+        id: "beam",
+        title: "beam calculator",
+        icon: "fa-solid fa-ruler-horizontal",
+        desc: "computes max deflection and bending moment for simple beams"
+    },
+    {
+        id: "stress",
+        title: "stress/strain & Hooke's",
+        icon: "fa-solid fa-compress",
+        desc: "material behavior, true vs engineering stress, and elastic moduli"
+    },
+    {
+        id: "mohr",
+        title: "Mohr's circle",
+        icon: "fa-solid fa-circle-notch",
+        desc: "planar stress transformation, principal stresses, and max shear"
+    },
+    {
+        id: "matrix",
+        title: "matrix operations",
+        icon: "fa-solid fa-table-cells",
+        desc: "determinate and inverse for 2x2 matrices"
+    },
+    {
+        id: "units",
+        title: "unit conversion",
+        icon: "fa-solid fa-scale-balanced",
+        desc: "engineering specific conversions (lbf/N, psi/MPa, hp/kW)"
+    },
+    {
+        id: "kinematics",
+        title: "2R planar kinematics",
+        icon: "fa-solid fa-robot",
+        desc: "inverse kinematics for a 2D robotic arm to reach target coordinates"
+    },
+    {
+        id: "pid",
+        title: "PID tuning (ZN)",
+        icon: "fa-solid fa-sliders",
+        desc: "Ziegler-Nichols heuristic tuner based on ultimate gain and period"
+    },
+    {
+        id: "vibration",
+        title: "vibration modes",
+        icon: "fa-solid fa-wave-square",
+        desc: "1DOF mass-spring-damper natural frequencies and damping ratios"
+    },
+    {
+        id: "reynolds",
+        title: "Reynolds number",
+        icon: "fa-solid fa-water",
+        desc: "fluid flow regimes based on density, velocity, length, and viscosity"
+    },
+    {
+        id: "fea",
+        title: "FEA preprocessor",
+        icon: "fa-solid fa-vector-square",
+        desc: "1D bar element local stiffness matrix generator"
+    },
+    {
+        id: "topology",
+        title: "SIMP topology opt",
+        icon: "fa-solid fa-bezier-curve",
+        desc: "explore volume fraction and penalization impacts on density"
+    }
 ];
 
 function initToolbox() {
@@ -25,7 +79,7 @@ function initToolbox() {
     const subViews = document.getElementById("toolbox-subviews");
     const introCard = document.getElementById("toolbox-intro");
     const sidebarToolboxBtn = document.querySelector('.vs-sidebar-item[data-page="toolbox"]');
-    
+
     // Sidebar item is handled by setupSidebarAndRightPages via data-page="toolbox".
     // No extra binding needed — keeps push-layout sidebar open.
 
@@ -48,7 +102,7 @@ function initToolbox() {
         const subView = document.createElement("div");
         subView.className = "toolbox-tool-view";
         subView.id = `tool-view-${tool.id}`;
-        
+
         subView.innerHTML = `
             <div class="tool-header-row">
                 <button class="tool-back-btn" onclick="closeTool()"><i class="fa-solid fa-arrow-left"></i></button>
@@ -81,10 +135,10 @@ function openTool(id) {
     document.getElementById("toolbox-main-grid").classList.remove("active-view");
     document.getElementById("toolbox-main-grid").classList.add("hidden-view");
     document.getElementById("toolbox-intro").style.display = "none";
-    
+
     const views = document.querySelectorAll(".toolbox-tool-view");
     views.forEach(v => v.classList.remove("active-tool"));
-    
+
     const target = document.getElementById(`tool-view-${id}`);
     if (target) {
         target.classList.add("active-tool");
@@ -94,7 +148,7 @@ function openTool(id) {
 function closeTool() {
     const views = document.querySelectorAll(".toolbox-tool-view");
     views.forEach(v => v.classList.remove("active-tool"));
-    
+
     document.getElementById("toolbox-main-grid").classList.add("active-view");
     document.getElementById("toolbox-main-grid").classList.remove("hidden-view");
     document.getElementById("toolbox-intro").style.display = "block";
@@ -187,12 +241,12 @@ function initStressCalc() {
     const calculate = () => {
         const eStrain = parseFloat(document.getElementById("ss-strain").value);
         const eStress = parseFloat(document.getElementById("ss-stress").value);
-        
-        if(isNaN(eStrain) || isNaN(eStress)) return;
-        
+
+        if (isNaN(eStrain) || isNaN(eStress)) return;
+
         const trueStrain = Math.log(1 + eStrain);
         const trueStress = eStress * (1 + eStrain);
-        
+
         document.getElementById("ss-t-strain").innerText = trueStrain.toFixed(4);
         document.getElementById("ss-t-stress").innerText = trueStress.toFixed(2);
     };
@@ -234,40 +288,42 @@ function initMohrCalc() {
         const canvas = document.getElementById("mohr-canvas");
         const ctx = canvas.getContext("2d");
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        
+
         const width = canvas.width;
         const height = canvas.height;
-        
+
         const minSigma = center - R;
         const maxSigma = center + R;
-        const span = Math.max(Math.abs(maxSigma - minSigma), R*2.5) || 100;
-        
-const padding = 30;
+        const span = Math.max(Math.abs(maxSigma - minSigma), R * 2.5) || 100;
 
-const plotWidth = width - 2 * padding;
-const plotHeight = height - 2 * padding;
+        const padding = 30;
 
-const spanX = Math.max(
-    Math.abs(maxSigma - minSigma),
-    R * 2.5
-);
+        const plotWidth = width - 2 * padding;
+        const plotHeight = height - 2 * padding;
 
-const spanY = R * 2.5;
+        const spanX = Math.max(
+            Math.abs(maxSigma - minSigma),
+            R * 2.5
+        );
 
-const scaleX = plotWidth / spanX;
-const scaleY = plotHeight / spanY;
+        const spanY = R * 2.5;
 
-const scale = Math.min(scaleX, scaleY);
-        
+        const scaleX = plotWidth / spanX;
+        const scaleY = plotHeight / spanY;
 
-        const xToPixel = (val) => padding + (val - (center - span/2)) * scale;
-        const yToPixel = (val) => height/2 - val * scale;
+        const scale = Math.min(scaleX, scaleY);
+
+
+        const xToPixel = (val) => padding + (val - (center - span / 2)) * scale;
+        const yToPixel = (val) => height / 2 - val * scale;
 
         // Axes
         ctx.strokeStyle = '#555';
         ctx.beginPath();
-        ctx.moveTo(0, height/2); ctx.lineTo(width, height/2);
-        ctx.moveTo(xToPixel(0), 0); ctx.lineTo(xToPixel(0), height);
+        ctx.moveTo(0, height / 2);
+        ctx.lineTo(width, height / 2);
+        ctx.moveTo(xToPixel(0), 0);
+        ctx.lineTo(xToPixel(0), height);
         ctx.stroke();
 
         // Circle
@@ -279,9 +335,13 @@ const scale = Math.min(scaleX, scaleY);
 
         // Points
         ctx.fillStyle = '#fff';
-        ctx.beginPath(); ctx.arc(xToPixel(sx), yToPixel(txy), 4, 0, 2*Math.PI); ctx.fill();
-        ctx.beginPath(); ctx.arc(xToPixel(sy), yToPixel(-txy), 4, 0, 2*Math.PI); ctx.fill();
-        
+        ctx.beginPath();
+        ctx.arc(xToPixel(sx), yToPixel(txy), 4, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(xToPixel(sy), yToPixel(-txy), 4, 0, 2 * Math.PI);
+        ctx.fill();
+
         // Line between points
         ctx.strokeStyle = '#fff';
         ctx.lineWidth = 1;
@@ -296,10 +356,10 @@ const scale = Math.min(scaleX, scaleY);
         const sy = parseFloat(document.getElementById("mc-sy").value);
         const txy = parseFloat(document.getElementById("mc-txy").value);
 
-        if(isNaN(sx) || isNaN(sy) || isNaN(txy)) return;
+        if (isNaN(sx) || isNaN(sy) || isNaN(txy)) return;
 
         const C = (sx + sy) / 2;
-        const R = Math.sqrt(Math.pow((sx - sy)/2, 2) + Math.pow(txy, 2));
+        const R = Math.sqrt(Math.pow((sx - sy) / 2, 2) + Math.pow(txy, 2));
 
         const s1 = C + R;
         const s2 = C - R;
@@ -307,7 +367,7 @@ const scale = Math.min(scaleX, scaleY);
         document.getElementById("mc-s1").innerText = s1.toFixed(2);
         document.getElementById("mc-s2").innerText = s2.toFixed(2);
         document.getElementById("mc-tmax").innerText = R.toFixed(2);
-        
+
         drawMohr(sx, sy, txy, C, R);
     };
 
@@ -339,16 +399,18 @@ function initMatrixCalc() {
         const b = parseFloat(document.getElementById("mat-b").value);
         const c = parseFloat(document.getElementById("mat-c").value);
         const d = parseFloat(document.getElementById("mat-d").value);
-        
-        const det = (a*d) - (b*c);
+
+        const det = (a * d) - (b * c);
         document.getElementById("mat-det").innerText = isNaN(det) ? "-" : det.toFixed(4);
-        
+
         const invRes = document.getElementById("mat-inv-res");
         if (det === 0) {
             invRes.innerText = "matrix is singular (no inverse)";
         } else if (!isNaN(det)) {
-            const iA = (d/det).toFixed(3), iB = (-b/det).toFixed(3);
-            const iC = (-c/det).toFixed(3), iD = (a/det).toFixed(3);
+            const iA = (d / det).toFixed(3),
+                iB = (-b / det).toFixed(3);
+            const iC = (-c / det).toFixed(3),
+                iD = (a / det).toFixed(3);
             invRes.innerHTML = `[ ${iA}, ${iB} ]<br>[ ${iC}, ${iD} ]`;
         }
     };
@@ -387,17 +449,25 @@ function initUnitCalc() {
         </div>
     `;
     const factors = {
-        'lbf-N': 4.44822, 'N-lbf': 0.224809,
-        'psi-MPa': 0.00689476, 'MPa-psi': 145.038,
-        'hp-kw': 0.7457, 'kw-hp': 1.34102,
-        'N-N':1, 'lbf-lbf':1, 'psi-psi':1, 'MPa-MPa':1, 'hp-hp':1, 'kw-kw':1
+        'lbf-N': 4.44822,
+        'N-lbf': 0.224809,
+        'psi-MPa': 0.00689476,
+        'MPa-psi': 145.038,
+        'hp-kw': 0.7457,
+        'kw-hp': 1.34102,
+        'N-N': 1,
+        'lbf-lbf': 1,
+        'psi-psi': 1,
+        'MPa-MPa': 1,
+        'hp-hp': 1,
+        'kw-kw': 1
     };
     const calculate = () => {
         const val = parseFloat(document.getElementById("uc-val").value);
         const from = document.getElementById("uc-from").value;
         const to = document.getElementById("uc-to").value;
         const key = `${from}-${to}`;
-        if(factors[key]) {
+        if (factors[key]) {
             document.getElementById("uc-result").innerText = (val * factors[key]).toFixed(4) + ` ${to}`;
         } else {
             document.getElementById("uc-result").innerText = "invalid pair";
@@ -443,8 +513,8 @@ function initKinematicsCalc() {
         const L2 = parseFloat(document.getElementById("kin-l2").value);
         const X = parseFloat(document.getElementById("kin-x").value);
         const Y = parseFloat(document.getElementById("kin-y").value);
-        
-        const distSq = X*X + Y*Y;
+
+        const distSq = X * X + Y * Y;
         const maxDist = L1 + L2;
         const statusEl = document.getElementById("kin-status");
 
@@ -455,13 +525,13 @@ function initKinematicsCalc() {
             document.getElementById("kin-t2").innerText = "-";
             return;
         }
-        
+
         statusEl.innerText = "target reachable (elbow up configuration).";
         statusEl.style.color = "var(--text-secondary)";
 
-        const c2 = (distSq - L1*L1 - L2*L2) / (2 * L1 * L2);
-        const s2 = Math.sqrt(1 - c2*c2); // Elbow up
-        
+        const c2 = (distSq - L1 * L1 - L2 * L2) / (2 * L1 * L2);
+        const s2 = Math.sqrt(1 - c2 * c2); // Elbow up
+
         const theta2 = Math.atan2(s2, c2);
         const k1 = L1 + L2 * c2;
         const k2 = L2 * s2;
@@ -504,11 +574,14 @@ function initPIDCalc() {
     const calculate = () => {
         const Ku = parseFloat(document.getElementById("pid-ku").value);
         const Tu = parseFloat(document.getElementById("pid-tu").value);
-        if(!Ku || !Tu) return;
+        if (!Ku || !Tu) return;
 
         const p_kp = 0.5 * Ku;
-        const pi_kp = 0.45 * Ku, pi_ki = (0.54 * Ku)/Tu;
-        const pid_kp = 0.6 * Ku, pid_ki = (1.2 * Ku)/Tu, pid_kd = (0.075 * Ku * Tu);
+        const pi_kp = 0.45 * Ku,
+            pi_ki = (0.54 * Ku) / Tu;
+        const pid_kp = 0.6 * Ku,
+            pid_ki = (1.2 * Ku) / Tu,
+            pid_kd = (0.075 * Ku * Tu);
 
         document.getElementById("pid-table-body").innerHTML = `
             <tr><td>P</td><td>${p_kp.toFixed(3)}</td><td>-</td><td>-</td></tr>
@@ -552,16 +625,16 @@ function initVibrationCalc() {
         const m = parseFloat(document.getElementById("vib-m").value);
         const k = parseFloat(document.getElementById("vib-k").value);
         const c = parseFloat(document.getElementById("vib-c").value);
-        
-        if(!m || !k) return;
 
-        const wn = Math.sqrt(k/m);
-        const zeta = c / (2 * Math.sqrt(k*m));
+        if (!m || !k) return;
+
+        const wn = Math.sqrt(k / m);
+        const zeta = c / (2 * Math.sqrt(k * m));
         let wd = 0;
         let sys = "";
 
         if (zeta < 1) {
-            wd = wn * Math.sqrt(1 - zeta*zeta);
+            wd = wn * Math.sqrt(1 - zeta * zeta);
             sys = "underdamped system";
         } else if (zeta === 1) {
             sys = "critically damped system";
@@ -613,11 +686,11 @@ function initReynoldsCalc() {
         const v = parseFloat(document.getElementById("rey-v").value);
         const L = parseFloat(document.getElementById("rey-l").value);
         const mu = parseFloat(document.getElementById("rey-mu").value);
-        
-        if(!mu) return;
+
+        if (!mu) return;
         const Re = (rho * v * L) / mu;
         document.getElementById("rey-res").innerText = Math.round(Re).toLocaleString();
-        
+
         let reg = "";
         if (Re < 2300) reg = "laminar flow";
         else if (Re > 4000) reg = "turbulent flow";
@@ -661,12 +734,12 @@ function initFEACalc() {
         const A = parseFloat(document.getElementById("fea-a").value);
         const E = parseFloat(document.getElementById("fea-e").value);
         const L = parseFloat(document.getElementById("fea-l").value);
-        
-        if(!L) return;
+
+        if (!L) return;
         const k = (A * E) / L;
         const kExp = k.toExponential(3);
         const nkExp = (-k).toExponential(3);
-        
+
         document.getElementById("fea-k11").innerText = `[ ${kExp} , ${nkExp} ]`;
         document.getElementById("fea-k21").innerText = `[ ${nkExp} , ${kExp} ]`;
     };
@@ -700,10 +773,10 @@ function initTopologyCalc() {
     const calculate = () => {
         const x = parseFloat(document.getElementById("top-x").value);
         const p = parseFloat(document.getElementById("top-p").value);
-        
+
         document.getElementById("top-x-val").innerText = x.toFixed(2);
         document.getElementById("top-p-val").innerText = p.toFixed(1);
-        
+
         const E_mult = Math.pow(x, p);
         document.getElementById("top-res").innerText = E_mult.toFixed(4) + " * E_0";
     };
